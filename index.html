@@ -393,7 +393,7 @@ function micTick(){const b=mic.buf;mic.an.getFloatTimeDomainData(b);let r=0;for(
   if(r>mic.env*1.5+.004)mic.armed=true;mic.env=Math.max(r,mic.env*.88);
   if(r<.006){mic.cand=-1;mic.cnt=0;mic.armed=true;return}
   if(performance.now()<muteUntil)return;
-  const f=pitch(b,ctx().sampleRate);if(!f){mic.cnt=0;return}
+  const f=pitchOct(b,ctx().sampleRate);if(!f){mic.cnt=0;return}
   const m=Math.round(69+12*Math.log2(f/440));if(m<36||m>96)return;
   if(m===mic.cand)mic.cnt++;else{mic.cand=m;mic.cnt=1}
   if(mic.cnt>=3&&(m!==mic.last||mic.armed)){mic.last=m;mic.armed=false;heard(nameOf(m),"mic")}}
@@ -403,6 +403,14 @@ function pitch(x,sr){const N=x.length,maxT=Math.min(N>>1,sr/60|0),minT=sr/1500|0
   let t=minT;while(t<maxT&&n[t]>0)t++;const pk=[];let best=0;
   while(t<maxT){while(t<maxT&&n[t]<=0)t++;let p=t;while(t<maxT&&n[t]>0){if(n[t]>n[p])p=t;t++}if(p<maxT&&n[p]>0){pk.push(p);if(n[p]>best)best=n[p]}}
   if(best<.8||!pk.length)return 0;const p=pk.find(q=>n[q]>=best*.9),a=n[p-1],c=n[p+1],d=a-2*n[p]+c,s=d?(a-c)/(2*d):0;return sr/(p+s)}
+/* Corrección de octava: si hay energía en f/2 o 3f/2, la nota real es una octava más grave
+   (en graves el micro del portátil apenas capta la fundamental y domina el 2.º armónico) */
+let hann=null;
+function gz(x,f,sr){const N=x.length;if(!hann||hann.length!==N){hann=new Float32Array(N);for(let i=0;i<N;i++)hann[i]=.5-.5*Math.cos(2*Math.PI*i/(N-1))}
+  const w=2*Math.cos(2*Math.PI*f/sr);let a=0,b=0;for(let i=0;i<N;i++){const c=x[i]*hann[i]+w*a-b;b=a;a=c}return a*a+b*b-w*a*b}
+function pitchOct(x,sr){let f=pitch(x,sr);if(!f)return 0;
+  for(let k=0;k<2&&f/2>=60;k++){const e=Math.max(gz(x,f,sr),gz(x,f*2,sr)),sub=gz(x,f*1.5,sr)+gz(x,f*.5,sr);if(sub>e*.01)f/=2;else break}
+  return f}
 function heard(n,src){lastH=nm(n);S.plays=(S.plays||0)+1;onNote(n,src);const h=document.getElementById("heard");if(h)h.textContent=lastH;
   const el=keyEl(n),c=okNote===true?"ok":okNote===false?"bad":"on";if(el){el.classList.add(c);setTimeout(()=>el.classList.remove(c),450)}}
 
