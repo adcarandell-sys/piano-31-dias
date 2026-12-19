@@ -133,6 +133,13 @@ input[type=range]{width:100%;accent-color:var(--felt);height:44px}
 .det h3{margin-bottom:8px;text-transform:none}
 .det ul{margin:10px 0 0;padding-left:20px}
 .hbtn{min-height:40px;padding:0 14px;font-size:14px;background:var(--lac2);display:flex;align-items:center;gap:6px;text-decoration:none;color:inherit;border-radius:12px;font-weight:600}
+.src{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.src button{min-height:40px;font-size:14px}.src button.on{background:var(--ivory);color:#141212}
+.hear{display:flex;align-items:center;gap:12px;background:var(--lac2);border-radius:12px;padding:8px 12px;margin-bottom:8px;flex-wrap:wrap}
+.hear b{font:800 26px Outfit;min-width:64px}
+.vu{flex:1;min-width:80px;height:8px;background:#000;border-radius:6px;overflow:hidden}.vu i{display:block;height:100%;background:var(--ok);width:0}
+.oct{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:4px;min-height:32px}.oct input{width:20px;height:20px;accent-color:var(--felt)}
+.msg{min-height:26px;font-weight:600;margin:0 0 10px}.msg.bad{color:#ff8a96}.msg.good{color:var(--ok)}
 /* achievements */
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .a{display:flex;gap:12px;align-items:center;background:var(--lac);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -168,7 +175,7 @@ footer{border-top:1px solid var(--line)}
   <div class="stage">
     <div class="chal" id="chal"></div>
     <div class="kbwrap" id="kbwrap"><div class="felt"></div><div class="kb" id="kb"></div></div>
-    <p class="kbhint small mute">Toca las teclas con el dedo; desliza el teclado a los lados para ver más notas. Si no oyes nada, quita el modo silencio del móvil y sube el volumen. Las melodías son de dominio público.</p>
+    <p class="kbhint small mute">Toca en la pantalla o elige <b>Micrófono</b> o <b>Piano USB</b> arriba para que la app escuche tu piano de verdad. Con micrófono: una nota cada vez, con el ordenador cerca del piano. Si no oyes nada, quita el modo silencio y sube el volumen. Las melodías son de dominio público.</p>
   </div>
 </div></section>
 
@@ -201,7 +208,7 @@ footer{border-top:1px solid var(--line)}
     <h3>Práctica de hoy</h3>
     <div class="timer" id="tClock" style="margin:12px 0 6px">00:00</div>
     <div class="bar" style="margin-bottom:8px"><i id="tBar" style="width:0;background:var(--ok)"></i></div>
-    <p class="small mute" style="margin:0 0 14px"><span id="tToday">0</span> de 20 min objetivo · <span id="tTotal">0</span> min en total</p>
+    <p class="small mute" style="margin:0 0 14px"><span id="tToday">0</span> de 30 min objetivo · <span id="tTotal">0</span> min en total</p>
     <div class="row"><button class="pri" id="tStart">Empezar</button><button id="t5">Solo 5 minutos</button></div>
   </div>
   <div class="card">
@@ -220,7 +227,7 @@ footer{border-top:1px solid var(--line)}
 
 <footer class="band"><div class="wrap small mute">
   <p style="margin:0 0 8px">Todo es gratis y lo seguirá siendo. Tu progreso se guarda en este móvil. Sin cuentas, sin anuncios, sin internet una vez abierta.</p>
-  <p style="margin:0">31 días dan una base sólida: leer partituras sencillas, tocar con las dos manos, acompañar con acordes y un pequeño repertorio. Ser profesional lleva años; esto es el primer mes de ese camino. Practica en un piano o teclado real: la app te guía, pero no te escucha.</p>
+  <p style="margin:0">31 días dan una base sólida: leer partituras sencillas, tocar con las dos manos, acompañar con acordes y un pequeño repertorio. Ser profesional lleva años; esto es el primer mes de ese camino. Practica en un piano o teclado real: la app lo escucha por el micrófono o por cable USB.</p>
   <div class="row" style="margin-top:14px"><button id="reset">Reiniciar progreso</button></div>
 </div></footer>
 </main>
@@ -232,42 +239,43 @@ footer{border-top:1px solid var(--line)}
 {
 /* ---------- datos del curso ---------- */
 const L=[
-{t:"Conoce el teclado",f:"Postura, grupos de teclas negras y encontrar todos los Do.",ex:[["Siéntate a la altura justa: antebrazos paralelos al suelo, muñecas sueltas",3],["Localiza los grupos de 2 y 3 teclas negras por todo el teclado",4],["Toca cada Do (a la izquierda del grupo de 2 negras) de grave a agudo",5],["Toca Do-Re-Mi con los dedos 1-2-3 de la mano derecha, despacio",5]],tip:"Dedos curvados, como si sujetaras una pelota de tenis.",s:["Do del medio y su octava","C4 C5 C3 C4"]},
-{t:"Los cinco dedos",f:"Numeración de dedos (1 pulgar → 5 meñique) y la posición de Do.",ex:[["Apoya los 5 dedos de la mano derecha sobre Do-Re-Mi-Fa-Sol",3],["Sube y baja Do→Sol→Do diciendo en voz alta el número del dedo",6],["Lo mismo con cada dedo levantándose solo, sin mover los demás",6],["Repite con metrónomo a 60",5]],tip:"Un dedo por tecla. La mano no se mueve en toda la posición de Do.",s:["Posición de Do","C4 D4 E4 F4 G4 F4 E4 D4 C4"]},
-{t:"El pulso",f:"Negras (1 tiempo) y blancas (2 tiempos). Contar en voz alta.",ex:[["Palmea negras con el metrónomo a 70 durante un minuto",3],["Palmea blancas: una palmada cada dos clics",3],["Toca Mi-Re-Do-Re-Mi-Mi-Mi contando 1-2-3-4",6],["Toca la melodía completa sin parar aunque falles",6]],tip:"No pares para corregir: el pulso manda más que las notas.",s:["María tenía un corderito","E4 D4 C4 D4 E4 E4 E4 D4 D4 D4 E4 G4 G4"]},
-{t:"Despierta la mano izquierda",f:"Posición de Do una octava más grave. En la izquierda el meñique (5) va en Do.",ex:[["Coloca la mano izquierda: 5 en Do3, 1 en Sol3",3],["Sube y baja Do3→Sol3 diciendo los dedos (5-4-3-2-1)",6],["Toca la mano izquierda sola con metrónomo a 60",5],["Alterna: 4 notas con la derecha, 4 con la izquierda",6]],tip:"La izquierda suele ir por detrás; dale el doble de minutos que a la derecha.",s:["Mano izquierda","C3 D3 E3 F3 G3 F3 E3 D3 C3"]},
-{t:"Leer en clave de sol",f:"Pentagrama, clave de sol y las notas de la posición de Do.",ex:[["Dibuja un pentagrama y escribe Do-Re-Mi-Fa-Sol en clave de sol",5],["Lee en voz alta 10 notas escritas al azar (que alguien te las ponga o invéntalas)",5],["Toca la melodía del reto mirando solo los nombres, no las manos",6],["Repítela 3 veces sin parar",4]],tip:"Do central va en una línea adicional debajo del pentagrama.",s:["Estrellita","C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4"]},
-{t:"Silencios y canon",f:"El silencio también cuenta tiempo. Frases que se repiten.",ex:[["Palmea: negra, negra, silencio, negra (contando 1-2-3-4)",4],["Toca el reto marcando con la cabeza el pulso",6],["Cántalo mientras lo tocas",4],["Tócalo dos veces seguidas sin perder el pulso",6]],tip:"Cantar lo que tocas fija la melodía en el oído.",s:["Fray Santiago","C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4 E4 F4 G4"]},
-{t:"Tu primera pieza",f:"Repaso de la semana 1 y la primera frase de la Oda a la alegría.",ex:[["Repasa días 2 y 4 (posición de Do, ambas manos)",5],["Toca el reto despacio, a 60",6],["Súbelo a 80 si sale limpio 3 veces seguidas",5],["Grábate con el móvil y escúchalo una vez",4]],tip:"Grabarte te muestra lo que no oyes mientras tocas.",s:["Oda a la alegría · frase 1","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4"]},
-{t:"Leer en clave de fa",f:"La clave de fa es la de la mano izquierda.",ex:[["Escribe Do3-Re3-Mi3-Fa3-Sol3 en clave de fa",5],["Lee 10 notas en clave de fa y tócalas con la izquierda",6],["Toca el reto con la derecha",5],["Tócalo con la izquierda una octava más grave",4]],tip:"En clave de fa, la nota de la cuarta línea es Fa.",s:["Au clair de la lune","C4 C4 C4 D4 E4 D4 C4 E4 D4 D4 C4"]},
-{t:"Manos alternadas",f:"Pasar la melodía de una mano a otra sin cortar el pulso.",ex:[["Toca Do-Re-Mi con la derecha y Fa-Sol con la izquierda (posición cruzada lenta)",5],["Toca el reto con la derecha",5],["Ahora la primera mitad con la izquierda y la segunda con la derecha",6],["Metrónomo a 72, sin parar",4]],tip:"Mira la partitura, no las manos. Las manos aprenden a encontrar las teclas solas.",s:["Rema, rema","C4 C4 C4 D4 E4 E4 D4 E4 F4 G4"]},
-{t:"Manos juntas",f:"Primera coordinación: notas largas en la izquierda, melodía en la derecha.",ex:[["Izquierda: Do3 en blanca, repetido. Derecha: Do-Re-Mi-Fa-Sol en negras",6],["Lo mismo pero la izquierda alterna Do3 y Sol3",6],["Toca el reto (izquierda y derecha mezcladas en una sola línea)",5],["Descansa las manos 1 minuto: agita y abre",1]],tip:"Primero cada mano sola, luego juntas al 50 % de velocidad.",s:["Juntas: bajo + melodía","C3 E4 G3 F4 C3 G4 G3 E4"]},
-{t:"Corcheas",f:"Dos notas por tiempo: contar \"1 y 2 y\".",ex:[["Palmea corcheas a 60 diciendo \"1 y 2 y 3 y 4 y\"",4],["Toca Mi repetido en corcheas, luego en negras, alternando",4],["Toca el reto con ritmo",6],["Acompáñalo con Do3 en la izquierda en cada compás",6]],tip:"Cuenta en voz alta. Parece infantil y funciona.",s:["Cascabel","E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4"]},
-{t:"Legato y staccato",f:"Ligado (una nota se suelta cuando entra la siguiente) y picado (notas cortas).",ex:[["Escala Do-Sol ligada, sin huecos",4],["La misma picada, rebotando desde la muñeca",4],["Toca la Oda completa ligada",6],["Toca la Oda completa con la última nota de cada frase picada",6]],tip:"Legato: escucha que no haya silencio entre notas.",s:["Oda a la alegría completa","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4"]},
-{t:"Puntillo y anacrusa",f:"El puntillo alarga la nota la mitad. Melodías que empiezan antes del 1.",ex:[["Palmea negra con puntillo + corchea a 60",5],["Toca el reto con swing ligero",6],["Añade Do3 en la izquierda en el primer tiempo de cada compás",6],["Grábate y compara con el día 7",3]],tip:"Comparar grabaciones es la mejor prueba de progreso.",s:["When the Saints","C4 E4 F4 G4 C4 E4 F4 G4 C4 E4 F4 G4 E4 C4 E4 D4"]},
-{t:"Repaso semana 2",f:"Consolidar lectura en dos claves y manos juntas.",ex:[["Toca de memoria la Oda completa",5],["Toca el reto con dinámica suave",5],["Lee una melodía nueva sencilla (cualquier partitura de nivel inicial)",6],["Elige tu pieza favorita hasta ahora y tócala 3 veces",4]],tip:"Repasar no es retroceder: es fijar.",s:["Nana de Brahms","E4 E4 G4 E4 E4 G4 E4 G4 C5 B4 A4 A4 G4"]},
-{t:"Tu primer acorde",f:"La tríada de Do: Do-Mi-Sol con los dedos 1-3-5.",ex:[["Derecha: Do-Mi-Sol a la vez, dedos 1-3-5, 10 veces",4],["Izquierda: Do-Mi-Sol (dedos 5-3-1), 10 veces",4],["Acorde partido: Do, Mi, Sol una tras otra, subiendo y bajando",6],["Toca el acorde en cada tiempo con metrónomo a 70",6]],tip:"Las tres notas deben sonar exactamente a la vez.",s:["Acorde de Do partido","C4 E4 G4 C5 G4 E4 C4"]},
-{t:"I – IV – V",f:"Los tres acordes que acompañan cientos de canciones: Do, Fa y Sol.",ex:[["Do-Mi-Sol → Fa-La-Do → Sol-Si-Re con la derecha",6],["Lo mismo con la izquierda una octava abajo",6],["Toca el reto (los tres acordes partidos)",4],["4 tiempos por acorde con metrónomo a 80",4]],tip:"Mueve la mano entera como un bloque, no dedo a dedo.",s:["Do · Fa · Sol","C4 E4 G4 F4 A4 C5 G4 B4 D5"]},
-{t:"Inversiones",f:"Las mismas notas en otro orden para moverse menos.",ex:[["Do-Mi-Sol, Mi-Sol-Do, Sol-Do-Mi subiendo y bajando",6],["Do (Do-Mi-Sol) → Fa (Do-Fa-La) → Sol (Si-Re-Sol): casi sin mover la mano",6],["Toca el reto",4],["Repite el enlace Do-Fa-Do-Sol-Do 5 veces",4]],tip:"Busca la nota común entre acordes y déjala quieta.",s:["Inversiones de Do","C4 E4 G4 E4 G4 C5 G4 C5 E5"]},
-{t:"Acompañar una melodía",f:"Melodía en la derecha, acordes en bloque en la izquierda.",ex:[["Estrellita con la derecha",3],["Izquierda: acorde de Do en cada compás",5],["Juntas, cambiando a Fa y Sol donde la melodía lo pide",8],["Juntas a 70 sin parar",4]],tip:"Si una nota de la melodía está en el acorde, ese acorde suele funcionar.",s:["Estrellita con bajo","C3 C4 G4 F3 A4 G4 G3 F4 E4 G3 D4 C3 C4"]},
-{t:"Bajo Alberti",f:"Acorde partido bajo-alto-medio-alto: el motor del estilo clásico.",ex:[["Izquierda: Do-Sol-Mi-Sol en corcheas, lento",6],["Lo mismo con Fa (Fa-Do-La-Do) y Sol (Sol-Re-Si-Re)",6],["Toca el reto 4 veces sin parar",4],["Añade una nota larga en la derecha encima",4]],tip:"La muñeca rota un poco; los dedos no se tensan.",s:["Alberti en Do","C3 G3 E3 G3 C3 G3 E3 G3 F3 C4 A3 C4"]},
-{t:"Acordes menores",f:"La menor, Re menor y Mi menor: el color triste.",ex:[["La-Do-Mi, Re-Fa-La, Mi-Sol-Si con la derecha",6],["Compara Do mayor y La menor: ¿qué cambia en el oído?",4],["Toca el reto",4],["Inventa una secuencia de 4 acordes mezclando mayores y menores",6]],tip:"Tu oído ya distingue mayor y menor: confía en él.",s:["Menores","A3 C4 E4 D4 F4 A4 E4 G4 B4"]},
-{t:"La progresión pop",f:"Do – Sol – La menor – Fa: la base de muchísimas canciones.",ex:[["Derecha en bloque, un acorde por compás",6],["Izquierda: solo la nota fundamental (Do, Sol, La, Fa)",5],["Juntas, 4 tiempos cada acorde",5],["Cambia el ritmo de la derecha: negras, luego corcheas",4]],tip:"Con estos cuatro acordes ya puedes acompañar canciones que conoces.",s:["Do · Sol · Lam · Fa","C4 E4 G4 B3 D4 G4 A3 C4 E4 A3 C4 F4"]},
-{t:"Escala de Do mayor",f:"Una octava entera con paso del pulgar.",ex:[["Derecha: dedos 1-2-3, pasa el pulgar a Fa, 1-2-3-4-5",6],["Izquierda: 5-4-3-2-1, cruza el 3 a La, 3-2-1",6],["Toca el reto (subida y bajada)",4],["Metrónomo a 60, una nota por clic; luego a 80",4]],tip:"El pulgar viaja por debajo de la mano, sin girar el codo.",s:["Escala de Do","C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4"]},
-{t:"Escala de Sol mayor",f:"Primera tecla negra: Fa sostenido.",ex:[["Encuentra Fa♯: la negra a la derecha de Fa",2],["Escala de Sol con la derecha (pasa el pulgar en Do)",7],["Escala de Sol con la izquierda",7],["Toca el reto",4]],tip:"El sostenido sube medio tono: la tecla inmediatamente a la derecha.",s:["Escala de Sol","G4 A4 B4 C5 D5 E5 F#5 G5 F#5 E5 D5 C5 B4 A4 G4"]},
-{t:"La menor y teclas negras",f:"Escala de La menor y una melodía con Sol♯.",ex:[["Escala de La menor natural (todas blancas)",5],["Escala de La menor armónica: Sol♯ en lugar de Sol",5],["Toca el reto lentamente",6],["Toca el reto con sentimiento: más suave al final",4]],tip:"El Sol♯ da ese aire antiguo a la melodía.",s:["Greensleeves","A4 C5 D5 E5 F5 E5 D5 B4 G4 A4 B4 C5 A4 A4 G#4 A4 B4 G#4 E4"]},
-{t:"Dinámica",f:"Piano (suave) y forte (fuerte): la expresión empieza aquí.",ex:[["Escala de Do: sube en crescendo, baja en diminuendo",5],["Toca el reto muy suave (p)",5],["Tócalo fuerte (f) sin golpear: el peso viene del brazo",5],["Tócalo empezando p y terminando f",5]],tip:"Suave no es débil: el sonido tiene que llegar al final de la sala.",s:["Amazing Grace","G4 C5 E5 C5 E5 D5 C5 A4 G4"]},
-{t:"El pedal",f:"El pedal derecho mantiene las notas. Se cambia en cada acorde.",ex:[["Pie apoyado con el talón en el suelo; pisa y suelta sin ruido",3],["Acorde de Do, pisa; cambia a Fa: suelta y vuelve a pisar justo después",7],["Toca el reto con pedal en cada nota grave",6],["Progresión pop con pedal",4]],tip:"Pedal tarde: suelta al tocar el acorde nuevo y vuelve a pisar justo después.",s:["Bajo del Canon","C3 G3 A3 E3 F3 C3 F3 G3"]},
-{t:"Minueto en Sol",f:"Pieza clásica atribuida a Petzold, del cuaderno de Anna Magdalena Bach.",ex:[["Lee los primeros 8 compases y marca las digitaciones",5],["Derecha sola, lenta",6],["Toca el reto",4],["Añade la izquierda en notas largas (Sol3, Re3)",5]],tip:"En 3/4 el primer tiempo pesa más: UN-dos-tres.",s:["Minueto en Sol · inicio","D5 G4 A4 B4 C5 D5 G4 G4 E5 C5 D5 E5 F#5 G5 G4 G4"]},
-{t:"Para Elisa",f:"El inicio más famoso del repertorio, con Re♯ y Sol♯.",ex:[["Mi-Re♯ alternado con dedos 5-4, hasta que salga regular",5],["Toca el reto lentamente",7],["Añade la izquierda: La2-Mi3-La3 tras el La4",5],["Repaso de escalas: Do, Sol, La menor",3]],tip:"Relaja la mano: la alternancia Mi-Re♯ necesita ligereza, no fuerza.",s:["Para Elisa · inicio","E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 G#4 B4 C5"]},
-{t:"Elige tu repertorio",f:"Tres piezas para tu recital del día 31.",ex:[["Elige 3 piezas del curso que te gusten",3],["Toca cada una de principio a fin sin parar",9],["Marca en cada una el pasaje más difícil",3],["Practica solo esos pasajes 5 veces",5]],tip:"Practica los pasajes difíciles aislados; no empieces siempre desde el principio.",s:["Calentamiento: escala de Do","C4 D4 E4 F4 G4 A4 B4 C5"]},
-{t:"Ensayo general",f:"Tocar como si hubiera público.",ex:[["Calienta 3 minutos con escalas",3],["Toca las 3 piezas seguidas, grabándote",9],["Escucha la grabación y anota una mejora por pieza",4],["Vuelve a tocar solo esas mejoras",4]],tip:"Si fallas, sigue: en un concierto nadie para.",s:["Oda a la alegría","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4"]},
-{t:"Recital",f:"Toca tu programa completo para alguien (o para la cámara).",ex:[["Calienta 3 minutos",3],["Presenta cada pieza en voz alta antes de tocarla",2],["Toca el recital completo, grabado",10],["Guarda la grabación del día 7 y la de hoy: compáralas",5]],tip:"Has empezado. Lo siguiente: un método completo o un profesor para el mes 2.",s:["Para Elisa · final del reto","E5 D#5 E5 D#5 E5 B4 D5 C5 A4"]}
+{t:"Posición de Do y pulso",f:"Las dos manos en posición de Do, numeración de dedos y tocar a tempo desde el primer día.",ex:[["Postura: antebrazos paralelos al suelo, dedos curvados, muñecas sueltas",3],["Derecha: Do4→Sol4 y vuelta con dedos 1-2-3-4-5, metrónomo a 70",7],["Izquierda: Do3→Sol3 y vuelta con dedos 5-4-3-2-1, metrónomo a 70",7],["Las dos manos a la vez, en espejo y luego en paralelo",8],["Toca el reto sin mirar las manos",5]],tip:"Un dedo por tecla y la mano quieta. Cuenta en voz alta.",s:["Posición de Do con saltos","C4 D4 E4 F4 G4 E4 C4 G4 F4 E4 D4 C4 E4 G4 C5"]},
+{t:"Clave de sol",f:"Leer Do4–La4 en clave de sol, con negras y blancas.",ex:[["Escribe Do4 a La4 en un pentagrama en clave de sol",5],["Lee en voz alta 20 notas al azar y cronométrate",5],["Estrellita con la derecha, a 80",8],["Estrellita con la izquierda, una octava más grave",7],["Toca el reto sin parar aunque falles",5]],tip:"Mira la partitura, no las manos: los dedos aprenden solos a encontrar las teclas.",s:["Estrellita completa","C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4"]},
+{t:"Clave de fa",f:"Leer en clave de fa y dar independencia a la mano izquierda.",ex:[["Escribe Do3 a Sol3 en clave de fa",4],["Lee 20 notas en clave de fa y tócalas con la izquierda",7],["Arpegio Do3-Mi3-Sol3 con la izquierda, a 80",6],["Fray Santiago con la izquierda",7],["Fray Santiago con la derecha mientras la izquierda mantiene Do3",6]],tip:"Dale a la izquierda el doble de tiempo: casi siempre va por detrás.",s:["Fray Santiago · mano izquierda","C3 D3 E3 C3 C3 D3 E3 C3 E3 F3 G3 E3 F3 G3"]},
+{t:"Corcheas y silencios",f:"Dos notas por tiempo y silencios que también se cuentan.",ex:[["Palmea corcheas a 70 diciendo «1 y 2 y 3 y 4 y»",4],["Ritmo mixto en Mi4: negra, dos corcheas, blanca",6],["Toca el reto con ritmo, metrónomo a 90",8],["Acompáñalo con Do3 en blancas en la izquierda",8],["Grábate y comprueba que las corcheas son iguales",4]],tip:"Las corcheas desiguales son el error más común: el metrónomo te lo chiva.",s:["Cascabel","E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4 F4 F4 F4 F4 F4 E4 E4 E4 E4 D4 D4 E4 D4 G4"]},
+{t:"Manos juntas",f:"Coordinar bajo y melodía: la habilidad que separa teclear de tocar.",ex:[["Izquierda Do3 en redondas; derecha escala Do4-Sol4 en negras",6],["Izquierda alterna Do3 y Sol3 en blancas; derecha igual",7],["Oda a la alegría, frase 1, con la derecha",5],["Oda frase 1 con bajo Do3/Sol3 en la izquierda",8],["Reto: melodía y bajo intercalados",4]],tip:"Primero manos separadas a tempo, luego juntas a la mitad de velocidad.",s:["Oda · melodía y bajo","C3 E4 E4 F4 G4 G3 G4 F4 E4 D4 C3 C4 C4 D4 E4 G3 E4 D4 D4"]},
+{t:"Oda a la alegría completa",f:"Primera pieza completa de memoria, con las dos manos.",ex:[["Repasa la frase 1 de memoria",4],["Aprende la frase 2 (termina en Do, no en Re)",8],["Las dos frases seguidas a 80 sin parar",6],["Añade Do3/Sol3 en la izquierda en cada compás",8],["Tócala entera de memoria",4]],tip:"Compás a compás, luego une. Nunca empieces siempre desde el principio.",s:["Oda a la alegría","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4"]},
+{t:"Examen de la semana 1",f:"Una pieza nueva aprendida en un solo día.",ex:[["Calienta: posición de Do con las dos manos, 2 vueltas",4],["Lee y aprende When the Saints con la derecha",10],["Añade la izquierda: Do3 en cada compás",8],["Grábate tocando la Oda y Saints seguidas",8]],tip:"Guarda esta grabación: la compararás con la del día 31.",s:["When the Saints","C4 E4 F4 G4 C4 E4 F4 G4 C4 E4 F4 G4 E4 C4 E4 D4"]},
+{t:"Tríadas mayores",f:"Do, Fa y Sol mayor: los tres acordes principales de Do.",ex:[["Do-Mi-Sol (dedos 1-3-5) con cada mano, 10 veces, las tres notas a la vez",5],["Fa-La-Do y Sol-Si-Re, igual",6],["Enlace Do-Fa-Do-Sol-Do en bloque, metrónomo a 70",8],["El mismo enlace con la izquierda",7],["Reto: los tres acordes partidos",4]],tip:"Mueve la mano entera como un bloque, no dedo a dedo.",s:["Do · Fa · Sol partidos","C4 E4 G4 F4 A4 C5 G4 B4 D5 C5 G4 E4 C4"]},
+{t:"Inversiones",f:"Las mismas notas en otro orden para moverse menos.",ex:[["Do mayor: posición fundamental, 1.ª y 2.ª inversión, subiendo y bajando",6],["Lo mismo con Fa mayor",6],["Enlace Do (Do-Mi-Sol) → Fa (Do-Fa-La) → Sol (Si-Re-Sol) casi sin mover la mano",8],["Repite el enlace con la izquierda",6],["Reto",4]],tip:"Busca la nota común entre acordes y déjala quieta.",s:["Inversiones de Do y Fa","C4 E4 G4 E4 G4 C5 G4 C5 E5 F4 A4 C5 A4 C5 F5"]},
+{t:"Acompañar una melodía",f:"Melodía en la derecha, acordes en la izquierda.",ex:[["Estrellita con la derecha, de memoria",3],["Izquierda: acorde de Do en cada compás",6],["Juntas, cambiando a Fa y Sol donde la melodía lo pide",10],["Juntas a 80 sin parar",6],["Reto",5]],tip:"Si la nota de la melodía está dentro del acorde, ese acorde suele funcionar.",s:["Estrellita con bajo","C3 C4 G4 F3 A4 G4 C3 F4 E4 G3 D4 C3 C4"]},
+{t:"Legato, staccato y puntillo",f:"Ligado, picado y el puntillo que alarga la nota la mitad.",ex:[["Escala Do4-Do5 ligada, sin huecos; luego picada desde la muñeca",6],["Palmea negra con puntillo + corchea a 60",4],["Nana de Brahms con la derecha, ligada",8],["Añade Do3 / Sol3 en la izquierda",8],["Reto",4]],tip:"Legato: escucha que no quede silencio entre una nota y la siguiente.",s:["Nana de Brahms","E4 E4 G4 E4 E4 G4 E4 G4 C5 B4 A4 A4 G4 D4 E4 F4 D4 D4 E4 F4 D4 F4 B4 A4 G4 B4 C5"]},
+{t:"Bajo Alberti",f:"Acorde partido bajo-alto-medio-alto: el motor del estilo clásico.",ex:[["Izquierda: Do3-Sol3-Mi3-Sol3 en corcheas, lento",6],["Lo mismo con Fa (Fa3-Do4-La3-Do4) y Sol (Sol3-Re4-Si3-Re4)",8],["Encadena Do-Fa-Sol-Do sin parar a 70",6],["Añade notas largas en la derecha encima",6],["Reto",4]],tip:"La muñeca rota un poco; los dedos no se tensan.",s:["Alberti Do-Fa-Sol-Do","C3 G3 E3 G3 C3 G3 E3 G3 F3 C4 A3 C4 G3 D4 B3 D4 C3 G3 E3 G3"]},
+{t:"Menores y progresión pop",f:"La menor, Re menor, Mi menor y la progresión Do-Sol-Lam-Fa.",ex:[["La-Do-Mi, Re-Fa-La, Mi-Sol-Si con la derecha",6],["Compara Do mayor y La menor: ¿qué cambia en el oído?",3],["Progresión Do-Sol-Lam-Fa: derecha en bloque, izquierda la fundamental",10],["Cambia el ritmo de la derecha: negras, luego corcheas",6],["Reto",5]],tip:"Con estos cuatro acordes puedes acompañar muchas canciones que ya conoces.",s:["Progresión y menores","C4 E4 G4 B3 D4 G4 A3 C4 E4 A3 C4 F4 D4 F4 A4 E4 G4 B4"]},
+{t:"Examen de la semana 2",f:"Melodía con acompañamiento de acordes, de principio a fin.",ex:[["Calienta con el enlace Do-Fa-Sol-Do en las dos manos",4],["Aprende Amazing Grace con la derecha (en 3/4)",10],["Añade acordes en la izquierda en el primer tiempo",10],["Grábate y anota un fallo a corregir",6]],tip:"En 3/4 el primer tiempo pesa más: UN-dos-tres.",s:["Amazing Grace","G4 C5 E5 C5 E5 D5 C5 A4 G4 G4 C5 E5 C5 E5 D5 G5"]},
+{t:"Escala de Do, dos octavas",f:"Paso del pulgar con fluidez en las dos manos.",ex:[["Derecha: dedos 1-2-3, pasa el pulgar a Fa, 1-2-3-4, pulgar a Do…",7],["Izquierda: 5-4-3-2-1, cruza el 3 a La, 3-2-1…",7],["Dos octavas, manos separadas, a 60 y luego a 80",8],["Manos juntas, una octava, lento",8]],tip:"El pulgar viaja por debajo de la mano, sin girar el codo.",s:["Do mayor, dos octavas","C3 D3 E3 F3 G3 A3 B3 C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4 B3 A3 G3 F3 E3 D3 C3"]},
+{t:"Escala de Sol",f:"Primera tecla negra: Fa sostenido.",ex:[["Encuentra los Fa♯: la negra a la derecha de cada Fa",2],["Escala de Sol, dos octavas, derecha (pulgar en Do)",8],["Escala de Sol, dos octavas, izquierda",8],["Tríadas Sol, Do y Re mayor en la izquierda",6],["Reto",6]],tip:"El sostenido sube medio tono: la tecla inmediatamente a la derecha.",s:["Sol mayor, dos octavas","G3 A3 B3 C4 D4 E4 F#4 G4 A4 B4 C5 D5 E5 F#5 G5"]},
+{t:"Escala de Fa",f:"Primer bemol: Si♭. La digitación cambia en la derecha.",ex:[["Encuentra los Si♭: la negra a la izquierda de cada Si",2],["Derecha: 1-2-3-4 (Si♭ con el 4), pulgar a Do",8],["Izquierda: digitación normal 5-4-3-2-1-3-2-1",8],["Tríadas Fa, Si♭ y Do mayor",6],["Reto",6]],tip:"En la escala de Fa la derecha es la excepción: el 4 cae en Si♭.",s:["Fa mayor","F4 G4 A4 Bb4 C5 D5 E5 F5 E5 D5 C5 Bb4 A4 G4 F4"]},
+{t:"La menor y Greensleeves",f:"La menor armónica: el Sol♯ que da el aire antiguo.",ex:[["Escala de La menor natural, dos octavas",6],["La menor armónica: Sol♯ en lugar de Sol",6],["Greensleeves con la derecha, lento",10],["Añade La3 y Mi3 en la izquierda",8]],tip:"Toca la melodía cantando: así sale el fraseo.",s:["Greensleeves","A4 C5 D5 E5 F5 E5 D5 B4 G4 A4 B4 C5 A4 A4 G#4 A4 B4 G#4 E4"]},
+{t:"Re mayor",f:"Dos sostenidos: Fa♯ y Do♯.",ex:[["Encuentra Fa♯ y Do♯ en todo el teclado",2],["Escala de Re mayor, derecha y luego izquierda",10],["Tríadas Re, Sol y La mayor",8],["Reto",5],["Repasa Sol y Fa mayor",5]],tip:"Si dudas, di el nombre de la nota antes de tocarla.",s:["Re mayor","D4 E4 F#4 G4 A4 B4 C#5 D5 C#5 B4 A4 G4 F#4 E4 D4"]},
+{t:"Dinámica y pedal",f:"Piano, forte y el pedal de resonancia cambiado a tiempo.",ex:[["Escala de Do: sube en crescendo, baja en diminuendo",5],["Pedal: pisa justo después de tocar el acorde, suelta al tocar el siguiente",7],["Bajo del Canon con pedal en cada nota",8],["Melodía del Canon encima, suave",6],["Reto",4]],tip:"Pedal tarde: suelta al tocar el acorde nuevo y vuelve a pisar justo después.",s:["Canon · bajo y melodía","C3 G3 A3 E3 F3 C3 F3 G3 E5 D5 C5 B4 A4 G4 A4 B4"]},
+{t:"Examen de la semana 3",f:"Las tres escalas encadenadas sin parar.",ex:[["Calienta con Do mayor, dos octavas",5],["Do, Sol y Fa mayor seguidas, manos separadas",10],["Lo mismo con metrónomo a 90",8],["Reto sin mirar las manos",7]],tip:"Si fallas la digitación, para y repite solo ese paso de pulgar.",s:["Do · Sol · Fa","C4 D4 E4 F4 G4 A4 B4 C5 G4 A4 B4 C5 D5 E5 F#5 G5 F4 G4 A4 Bb4 C5 D5 E5 F5"]},
+{t:"Minueto en Sol · 1",f:"Pieza atribuida a Petzold, del cuaderno de Anna Magdalena Bach.",ex:[["Lee los compases 1-4 y marca las digitaciones",6],["Derecha sola, lenta, compases 1-4",8],["Izquierda sola: notas largas Sol3, Si3, Do4, Re4",6],["Juntas, compases 1-4",6],["Reto",4]],tip:"UN-dos-tres: en 3/4 el primer tiempo manda.",s:["Minueto · compases 1-4","D5 G4 A4 B4 C5 D5 G4 G4 E5 C5 D5 E5 F#5 G5 G4 G4"]},
+{t:"Minueto en Sol · 2",f:"Segunda frase y la pieza unida.",ex:[["Lee los compases 5-8",6],["Derecha sola, lenta",8],["Une las dos frases sin parar",8],["Añade la izquierda",8]],tip:"Practica las uniones entre frases: ahí es donde se rompe una pieza.",s:["Minueto · compases 5-8","C5 D5 C5 B4 A4 B4 C5 B4 A4 G4 F#4 G4 A4 B4 G4 A4"]},
+{t:"Para Elisa · inicio",f:"El inicio más famoso del repertorio, con Re♯ y Sol♯.",ex:[["Mi-Re♯ alternado con dedos 5-4 hasta que salga regular",6],["Toca el reto lentamente",8],["Añade la izquierda: La2-Mi3-La3 tras el La4",8],["Une todo a tempo lento",8]],tip:"Ligereza, no fuerza: la alternancia Mi-Re♯ sale con la mano relajada.",s:["Para Elisa · inicio","E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 G#4 B4 C5"]},
+{t:"Oda a dos manos",f:"La Oda con bajo real en la izquierda.",ex:[["Repasa la Oda de memoria con la derecha",4],["Izquierda: Do3-Sol3 alternados en negras",8],["Juntas, frase 1",8],["Juntas, completa",6],["Reto",4]],tip:"Si las manos se lían, baja a la mitad de tempo.",s:["Oda con bajo","C3 E4 E4 F4 G4 G3 G4 F4 E4 D4 C3 C4 C4 D4 E4 G3 E4 D4 D4 C3 E4 E4 F4 G4 G3 G4 F4 E4 D4 C3 C4 C4 D4 E4 G3 D4 C4 C4"]},
+{t:"El Canon",f:"La melodía del Canon de Pachelbel sobre su bajo.",ex:[["Bajo del Canon con pedal, de memoria",6],["Melodía con la derecha",8],["Juntas, lento",10],["Reto",6]],tip:"El bajo es siempre el mismo: apréndelo de memoria y la derecha se libera.",s:["Canon · melodía","E5 D5 C5 B4 A4 G4 A4 B4 C5 B4 A4 G4 F4 E4 F4 G4"]},
+{t:"Lectura a primera vista",f:"Una melodía nueva cada vez: lee y toca sin ensayar.",ex:[["Mira la secuencia 10 segundos antes de tocar",3],["Toca sin parar, a ritmo lento",10],["Haz 5 secuencias distintas (pulsa «Nueva»)",12],["Anota qué notas te cuestan leer",5]],tip:"Lee una nota por delante de la que tocas.",s:["Primera vista","RANDOM"]},
+{t:"Para Elisa · sección A",f:"La sección A completa.",ex:[["Repasa el inicio del día 24",5],["Aprende la segunda vuelta (termina en La, no en Do)",10],["Toda la sección, lenta",8],["Con la izquierda",7]],tip:"Divide la sección en 4 trozos y únelos de dos en dos.",s:["Para Elisa · sección A","E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 G#4 B4 C5 E4 E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 C5 B4 A4"]},
+{t:"Elige tu repertorio",f:"Tres piezas para tu recital del día 31.",ex:[["Elige 3 piezas del curso",3],["Toca cada una de principio a fin sin parar",12],["Marca en cada una el pasaje más difícil",3],["Practica solo esos pasajes 5 veces",8],["Reto",4]],tip:"Practica los pasajes difíciles aislados, no siempre desde el principio.",s:["Greensleeves","A4 C5 D5 E5 F5 E5 D5 B4 G4 A4 B4 C5 A4 A4 G#4 A4 B4 G#4 E4"]},
+{t:"Ensayo general",f:"Tocar como si hubiera público.",ex:[["Calienta con escalas",4],["Las 3 piezas seguidas, grabándote",12],["Escucha la grabación y anota una mejora por pieza",6],["Vuelve a tocar solo esas mejoras",8]],tip:"Si fallas, sigue: en un concierto nadie para.",s:["Minueto completo","D5 G4 A4 B4 C5 D5 G4 G4 E5 C5 D5 E5 F#5 G5 G4 G4 C5 D5 C5 B4 A4 B4 C5 B4 A4 G4 F#4 G4 A4 B4 G4 A4"]},
+{t:"Recital",f:"Tu programa completo para alguien, o para la cámara.",ex:[["Calienta 4 minutos",4],["Presenta cada pieza en voz alta antes de tocarla",2],["Toca el recital completo, grabado",14],["Compara la grabación del día 7 con la de hoy",6],["Reto final",4]],tip:"Lo siguiente: un método completo o un profesor para el segundo mes.",s:["Para Elisa · sección A","E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 G#4 B4 C5 E4 E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 C5 B4 A4"]}
 ];
 const LV=[[0,"Curioso"],[150,"Principiante"],[400,"Aprendiz"],[800,"Lector"],[1300,"Acompañante"],[2000,"Intérprete"],[2800,"Solista"],[3800,"Virtuoso en ciernes"],[5000,"Concertista"],[6500,"Maestro del mes"]];
 const SOL={C:"Do",D:"Re",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"};
-const nm=n=>SOL[n[0]]+(n[1]=="#"?"♯":"")+n.slice(-1);
-const MIDI=n=>{const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]]+(n[1]=="#"?1:0);return 12*(+n.slice(-1)+1)+b};
+const nm=n=>SOL[n[0]]+(n[1]=="#"?"♯":n[1]=="b"?"♭":"")+n.slice(-1);
+const NN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"],nameOf=m=>NN[m%12]+(Math.floor(m/12)-1);
+const MIDI=n=>{const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]]+(n[1]=="#"?1:n[1]=="b"?-1:0);return 12*(+n.slice(-1)+1)+b};
 
 /* ---------- estado ---------- */
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -292,7 +300,7 @@ function streak(){const t=today();let k=S.act[t]?t:addDays(t,-1),n=0;
   while(S.act[k]||S.frz.includes(k)){if(S.act[k])n++;k=addDays(k,-1)}return n}
 function mark(){const t=today();if(!S.act[t]){S.act[t]=1;const s=streak();if(s>S.best)S.best=s;
   if(s>0&&s%7===0&&S.freezes<2){S.freezes++;toast("¡Comodín ganado por 7 días seguidos!","frz")}
-  const h=new Date().getHours();if(h<9)unlock("early");if(h>=22)unlock("night")}}
+}}
 
 /* XP y niveles */
 function lvl(){let i=0;while(i+1<LV.length&&S.xp>=LV[i+1][0])i++;return i}
@@ -301,27 +309,21 @@ function levelUp(){const i=lvl();modal(`<h2>¡Subes de nivel!</h2><div class="bi
 
 /* logros */
 const A=[
-["first","Primera nota","Toca cualquier tecla",()=>S.plays>0],
-["d1","Día uno","Completa tu primera clase",()=>doneCount()>=1],
-["s3","En marcha","Racha de 3 días",()=>S.best>=3],
-["s7","Una semana","Racha de 7 días",()=>S.best>=7],
+["w1","Fundamentos","Completa la semana 1",()=>doneCount()>=7],
+["w2","Armonía","Completa la semana 2",()=>doneCount()>=14],
+["w3","Técnica","Completa la semana 3",()=>doneCount()>=21],
+["w4","Repertorio","Completa la semana 4",()=>doneCount()>=28],
+["all","Recital","Completa los 31 días",()=>doneCount()>=31],
+["s7","Semana sin fallar","Racha de 7 días",()=>S.best>=7],
 ["s14","Imparable","Racha de 14 días",()=>S.best>=14],
 ["s31","Mes perfecto","Racha de 31 días",()=>S.best>=31],
-["w1","Fundamentos","Completa la semana 1",()=>doneCount()>=7],
-["w2","Lector","Completa la semana 2",()=>doneCount()>=14],
-["w3","Acompañante","Completa la semana 3",()=>doneCount()>=21],
-["w4","Técnica","Completa la semana 4",()=>doneCount()>=28],
-["all","Recital","Completa los 31 días",()=>doneCount()>=31],
-["m60","Una hora","60 minutos de práctica",()=>totMin()>=60],
 ["m300","Cinco horas","300 minutos de práctica",()=>totMin()>=300],
-["goal","Objetivo diario","20 minutos en un día",()=>Object.values(S.min).some(m=>m>=20)],
-["perf","Impecable","Un reto sin ningún error",()=>S.perfect>0],
-["perf10","Manos de oro","10 retos sin errores",()=>S.perfect>=10],
-["five","Solo 5 minutos","Usa el arranque de 5 minutos",()=>!!S.ach.five],
-["metro","A tempo","Usa el metrónomo",()=>!!S.ach.metro],
-["early","Madrugador","Practica antes de las 9",()=>!!S.ach.early],
-["night","Nocturno","Practica después de las 22",()=>!!S.ach.night],
-["frz","Red de seguridad","Gana un comodín",()=>S.freezes>0||S.frz.length>0]
+["m600","Diez horas","600 minutos de práctica",()=>totMin()>=600],
+["goal","Sesión larga","45 minutos en un solo día",()=>Object.values(S.min).some(m=>m>=45)],
+["perf10","A la primera","10 retos superados al primer intento",()=>S.first>=10],
+["real10","Te he oído","Retos de 10 días distintos con el piano real",()=>Object.keys(S.realDays||{}).length>=10],
+["real25","Pianista de verdad","Retos de 25 días distintos con el piano real",()=>Object.keys(S.realDays||{}).length>=25],
+["sight","Lector rápido","10 lecturas a primera vista superadas",()=>S.sight>=10]
 ];
 const totMin=()=>Math.round(Object.values(S.min).reduce((a,b)=>a+b,0));
 function unlock(id){if(!S.ach[id]){S.ach[id]=today();const a=A.find(x=>x[0]==id);if(a){toast("Logro: "+a[1],"ach");ding([72,76,79])}renderAch();save()}}
@@ -329,7 +331,7 @@ function checkAch(){A.forEach(a=>{if(!S.ach[a[0]]&&a[3]())unlock(a[0])})}
 
 /* ---------- audio ---------- */
 let ac=null;const ctx=()=>{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();return ac};
-function tone(m,dur=1.6,vol=.32,t0=0){try{const c=ctx(),t=c.currentTime+t0,f=440*2**((m-69)/12),g=c.createGain(),lp=c.createBiquadFilter();
+function tone(m,dur=1.6,vol=.32,t0=0){muteUntil=Math.max(muteUntil,performance.now()+(t0+Math.min(dur,1))*1000+250);try{const c=ctx(),t=c.currentTime+t0,f=440*2**((m-69)/12),g=c.createGain(),lp=c.createBiquadFilter();
   lp.type="lowpass";lp.frequency.value=Math.min(9000,f*6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(vol*.35,t+.25);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
   [[1,"triangle",1],[2,"sine",.35],[3,"sine",.12]].forEach(([h,ty,a])=>{const o=c.createOscillator(),og=c.createGain();o.type=ty;o.frequency.value=f*h;og.gain.value=a;o.connect(og).connect(lp);o.start(t);o.stop(t+dur+.05)});
   lp.connect(g).connect(c.destination)}catch(e){}}
@@ -342,27 +344,77 @@ const BL=[];WH.forEach((w,i)=>{if("CDFGA".includes(w[0]))BL.push([w[0]+"#"+w.sli
 kb.innerHTML=WH.map(w=>`<div class="w" data-n="${w}">${w[0]=="C"?nm(w):""}</div>`).join("")+BL.map(([n,i])=>`<div class="b" data-n="${n}" style="left:calc(100%/21*${i+1} - 100%/21*.31)"></div>`).join("");
 const keyEl=n=>kb.querySelector(`[data-n="${n}"]`);
 function press(n){const el=keyEl(n);tone(MIDI(n));if(el){el.classList.add("on");setTimeout(()=>el.classList.remove("on"),160)}
-  if(!S.plays){S.plays=1;checkAch();save()}else S.plays++;onNote(n)}
+  S.plays=(S.plays||0)+1;onNote(n,"screen")}
 kb.addEventListener("pointerdown",e=>{const k=e.target.closest("[data-n]");if(k){e.preventDefault();press(k.dataset.n)}});
 const KM={a:"C4",w:"C#4",s:"D4",e:"D#4",d:"E4",f:"F4",t:"F#4",g:"G4",y:"G#4",h:"A4",u:"A#4",j:"B4",k:"C5",o:"C#5",l:"D5",p:"D#5","ñ":"E5",";":"E5"};
 addEventListener("keydown",e=>{if(e.repeat||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const n=KM[e.key.toLowerCase()];if(n){press(n)}});
 
 /* ---------- reto ---------- */
-let seq=[],pos=0,errs=0;
-function setChal(){const l=L[sel-1];seq=l.s[1].split(" ");pos=0;errs=0;renderChal()}
-function renderChal(){const l=L[sel-1],done=S.chal[sel];
+let lastH="—",seq=[],pos=0,att=1,runScreen=false,cool=0,msgS=["",""],shake=false;
+function rnd(){const P=["C4","D4","E4","F4","G4","A4"],o=[];let i=2;for(let k=0;k<10;k++){i=Math.max(0,Math.min(5,i+[-2,-1,-1,1,1,2][Math.random()*6|0]));o.push(P[i])}return o}
+function setChal(){const l=L[sel-1];seq=l.s[1]=="RANDOM"?rnd():l.s[1].split(" ");pos=0;att=1;runScreen=false;msgS=["",""];renderChal()}
+function renderChal(){const l=L[sel-1],done=S.chal[sel],src=S.src||"screen";
   document.getElementById("chal").innerHTML=`<h3>Reto del día ${sel} <span>${l.s[0]}</span></h3>
-  <div class="notes" id="notes">${seq.map((n,i)=>`<span class="${i<pos?"d":i==pos?"c":""}">${nm(n)}</span>`).join("")}</div>
-  <div class="row" style="margin-bottom:14px"><button id="listen">Escuchar</button><button id="restart">Reiniciar</button><span class="small mute">${done?"Reto superado ✓":"Toca las notas en orden. Errores: "+errs}</span></div>`;
+  <div class="src" role="group" aria-label="Cómo tocas">${[["screen","Pantalla"],["mic","Micrófono"],["midi","Piano USB (MIDI)"]].map(([k,t])=>`<button data-src="${k}" class="${src==k?"on":""}">${t}</button>`).join("")}</div>
+  ${src=="mic"?`<div class="hear"><button id="micBtn" class="${mic.on?"":"pri"}">${mic.on?"Escuchando":"Activar micrófono"}</button><b id="heard">${lastH}</b><div class="vu"><i id="vu"></i></div></div><label class="oct"><input type="checkbox" id="oct" ${S.oct?"checked":""}> Exigir la octava exacta</label>`:""}
+  ${src=="midi"?`<div class="hear"><span id="midiSt" class="small">${midiSt}</span><b id="heard">${lastH}</b></div>`:""}
+  <div class="notes ${shake?"shake":""}" id="notes">${seq.map((n,i)=>`<span class="${i<pos?"d":i==pos?"c":""}">${nm(n)}</span>`).join("")}</div>
+  <p class="msg ${msgS[0]}" id="msg">${msgS[1]||(done?"Reto superado ✓ Puedes repetirlo para practicar.":"Toca las notas en orden. Si fallas una, se vuelve a empezar.")}</p>
+  <div class="row" style="margin-bottom:14px"><button id="listen">Escuchar</button><button id="restart">${l.s[1]=="RANDOM"?"Nueva":"Reiniciar"}</button><span class="small mute">Intento ${att}</span></div>`;
+  shake=false;
   kb.querySelectorAll(".t").forEach(k=>k.classList.remove("t"));
-  if(pos<seq.length){const el=keyEl(seq[pos]);if(el){el.classList.add("t");const w=document.getElementById("kbwrap");if(w.scrollWidth>w.clientWidth){const r=el.offsetLeft-w.clientWidth/2;w.scrollTo({left:r,behavior:"smooth"})}}}
-  document.getElementById("listen").onclick=()=>seq.forEach((n,i)=>tone(MIDI(n),.7,.28,i*.38));
-  document.getElementById("restart").onclick=()=>{pos=0;errs=0;renderChal()}}
-function onNote(n){if(pos>=seq.length)return;
-  if(MIDI(n)===MIDI(seq[pos])){pos++;if(pos===seq.length){const first=!S.chal[sel];S.chal[sel]=1;if(errs===0)S.perfect++;
-      setTimeout(()=>{ding([72,76,79,84]);if(first)addXp(errs?40:60,errs?"Reto superado":"Reto perfecto");else{mark();checkAch();save()}renderLesson();renderChal()},250)}
-    renderChal()}
-  else{errs++;renderChal();const e=document.getElementById("notes");e.classList.add("shake");}}
+  if(pos<seq.length){const el=keyEl(nameOf(MIDI(seq[pos])));if(el){el.classList.add("t");const w=document.getElementById("kbwrap");if(w.scrollWidth>w.clientWidth)w.scrollTo({left:el.offsetLeft-w.clientWidth/2,behavior:"smooth"})}}
+  document.getElementById("listen").onclick=()=>seq.forEach((n,i)=>tone(MIDI(n),.7,.28,i*.42));
+  document.getElementById("restart").onclick=setChal;
+  document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>setSrc(b.dataset.src));
+  const mb=document.getElementById("micBtn");if(mb)mb.onclick=()=>mic.on?micOff():micOn();
+  const oc=document.getElementById("oct");if(oc)oc.onchange=()=>{S.oct=oc.checked;save()}}
+function onNote(n,src){if(pos>=seq.length||performance.now()<cool)return;
+  const want=MIDI(seq[pos]),got=MIDI(n),ok=src=="mic"&&!S.oct?(want-got)%12===0:want===got;
+  if(src=="screen")runScreen=true;
+  if(ok){pos++;msgS=["good",pos<seq.length?"Bien":"¡Perfecto!"];if(pos===seq.length)passed(src);renderChal()}
+  else{cool=performance.now()+700;msgS=["bad",`Has tocado ${nm(n)} y tocaba ${nm(seq[pos])}. Vuelve a empezar desde el principio.`];pos=0;att++;runScreen=false;shake=true;buzz();renderChal()}}
+function passed(src){const first=!S.chal[sel],firstTry=att===1,real=!runScreen&&src!="screen",rand=L[sel-1].s[1]=="RANDOM";
+  S.chal[sel]=1;if(firstTry&&first)S.first=(S.first||0)+1;if(real){S.realDays=S.realDays||{};S.realDays[sel]=1}if(rand)S.sight=(S.sight||0)+1;
+  setTimeout(()=>{ding([72,76,79,84]);
+    let x=0,why=[];if(first){x+=40;why.push("reto superado");if(firstTry){x+=20;why.push("a la primera")}}if(real&&first){x+=30;why.push("con piano real")}if(rand&&!first){x+=15;why.push("primera vista")}
+    if(x)addXp(x,why.join(", "));else{mark();checkAch();save()}
+    renderLesson();setTimeout(()=>{if(pos>=seq.length)setChal()},1800)},300)}
+function buzz(){tone(40,.35,.25);tone(41,.35,.2)}
+
+/* ---------- escuchar el piano: micrófono ---------- */
+let muteUntil=0;
+const mic={on:false};
+async function micOn(){try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  const c=ctx(),src=c.createMediaStreamSource(st),an=c.createAnalyser();an.fftSize=2048;src.connect(an);
+  Object.assign(mic,{on:true,st,an,buf:new Float32Array(2048),cand:-1,cnt:0,last:-1,env:0,armed:true});mic.iv=setInterval(micTick,40);renderChal()}
+  catch(e){msgS=["bad","No se pudo usar el micrófono. Revisa el permiso en Ajustes del sistema › Privacidad › Micrófono."];renderChal()}}
+function micOff(){if(!mic.on)return;clearInterval(mic.iv);mic.st.getTracks().forEach(t=>t.stop());mic.on=false;renderChal()}
+function micTick(){const b=mic.buf;mic.an.getFloatTimeDomainData(b);let r=0;for(let i=0;i<b.length;i++)r+=b[i]*b[i];r=Math.sqrt(r/b.length);
+  const vu=document.getElementById("vu");if(vu)vu.style.width=Math.min(100,r*600)+"%";
+  if(r>mic.env*1.5+.004)mic.armed=true;mic.env=Math.max(r,mic.env*.88);
+  if(r<.006){mic.cand=-1;mic.cnt=0;mic.armed=true;return}
+  if(performance.now()<muteUntil)return;
+  const f=pitch(b,ctx().sampleRate);if(!f){mic.cnt=0;return}
+  const m=Math.round(69+12*Math.log2(f/440));if(m<36||m>96)return;
+  if(m===mic.cand)mic.cnt++;else{mic.cand=m;mic.cnt=1}
+  if(mic.cnt>=3&&(m!==mic.last||mic.armed)){mic.last=m;mic.armed=false;heard(nameOf(m),"mic")}}
+/* McLeod: autocorrelación normalizada, elige el primer pico fuerte (evita errores de octava) */
+function pitch(x,sr){const N=x.length,maxT=Math.min(N>>1,sr/60|0),minT=sr/1500|0,n=new Float32Array(maxT+1);
+  for(let t=minT;t<=maxT;t++){let a=0,m=0;for(let i=0;i<N-t;i++){const p=x[i],q=x[i+t];a+=p*q;m+=p*p+q*q}n[t]=m?2*a/m:0}
+  let t=minT;while(t<maxT&&n[t]>0)t++;const pk=[];let best=0;
+  while(t<maxT){while(t<maxT&&n[t]<=0)t++;let p=t;while(t<maxT&&n[t]>0){if(n[t]>n[p])p=t;t++}if(p<maxT&&n[p]>0){pk.push(p);if(n[p]>best)best=n[p]}}
+  if(best<.8||!pk.length)return 0;const p=pk.find(q=>n[q]>=best*.9),a=n[p-1],c=n[p+1],d=a-2*n[p]+c,s=d?(a-c)/(2*d):0;return sr/(p+s)}
+function heard(n,src){lastH=nm(n);const h=document.getElementById("heard");if(h)h.textContent=lastH;const el=keyEl(n);if(el){el.classList.add("on");setTimeout(()=>el.classList.remove("on"),220)}
+  if(!S.plays)S.plays=0;S.plays++;onNote(n,src)}
+
+/* ---------- escuchar el piano: MIDI por USB ---------- */
+let midiSt="Buscando piano…",midiA=null;
+async function midiOn(){if(!navigator.requestMIDIAccess){midiSt="Este navegador no admite MIDI. Usa Chrome.";renderChal();return}
+  try{midiA=midiA||await navigator.requestMIDIAccess();const hook=()=>{const ins=[...midiA.inputs.values()];ins.forEach(i=>i.onmidimessage=e=>{const[s,k,v]=e.data;if((s&240)==144&&v>0&&(S.src=="midi"))heard(nameOf(k),"midi")});
+    midiSt=ins.length?"Conectado: "+ins.map(i=>i.name).join(", "):"No veo ningún piano. Conéctalo por USB y enciéndelo.";const e=document.getElementById("midiSt");if(e)e.textContent=midiSt};
+    hook();midiA.onstatechange=hook;renderChal()}catch(e){midiSt="Permiso MIDI denegado.";renderChal()}}
+function setSrc(k){S.src=k;save();if(k!="mic")micOff();if(k=="midi")midiOn();msgS=["",""];renderChal()}
 
 /* ---------- lección ---------- */
 function renderLesson(){const l=L[sel-1],cd=curDay(),isDone=!!S.done[sel],locked=sel===cd&&lockedToday()&&!isDone,ex=S.ex[sel]||[];
@@ -374,7 +426,7 @@ function renderLesson(){const l=L[sel-1],cd=curDay(),isDone=!!S.done[sel],locked
   <p class="tip">${l.tip}</p>
   <div class="row"><button class="pri" id="finish" ${can?"":"disabled"}>${isDone?"Día completado ✓":"Completar día "+sel}</button><span class="small mute">${isDone?"":(allEx?"":"Marca los ejercicios")+(allEx||S.chal[sel]?"":" y ")+(S.chal[sel]?"":"supera el reto")}</span></div>`}
   const el=document.getElementById("lesson");el.innerHTML=h;
-  el.querySelectorAll("input[data-i]").forEach(c=>c.onchange=()=>{const a=S.ex[sel]||(S.ex[sel]=[]);a[+c.dataset.i]=c.checked;if(c.checked)addXp(15,"Ejercicio hecho");else save();renderLesson()});
+  el.querySelectorAll("input[data-i]").forEach(c=>c.onchange=()=>{const a=S.ex[sel]||(S.ex[sel]=[]);a[+c.dataset.i]=c.checked;if(c.checked)addXp(10,"Ejercicio hecho");else save();renderLesson()});
   const f=document.getElementById("finish");if(f&&can)f.onclick=finish;
   tick()}
 function finish(){S.done[sel]=today();addXp(100,"Día "+sel+" completado");const nx=sel+1;
@@ -403,7 +455,7 @@ function renderTop(){const i=lvl(),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:a+1;
   const t=today();let h="";for(let k=27;k>=0;k--){const d=addDays(t,-k);h+=`<i class="${S.act[d]?"a":S.frz.includes(d)?"f":""} ${k==0?"n":""}" title="${d}"></i>`}
   document.getElementById("heat").innerHTML=h;
   const m=S.min[t]||0;document.getElementById("tToday").textContent=Math.floor(m);document.getElementById("tTotal").textContent=totMin();
-  document.getElementById("tBar").style.width=Math.min(100,m/20*100)+"%";renderCal()}
+  document.getElementById("tBar").style.width=Math.min(100,m/30*100)+"%";renderCal()}
 function renderAch(){const n=A.filter(a=>S.ach[a[0]]).length;document.getElementById("achSum").textContent=n+" de "+A.length;
   document.getElementById("ach").innerHTML=A.map(a=>{const on=!!S.ach[a[0]];return `<div class="a ${on?"":"no"}">${medal(a[0])}<div><b>${a[1]}</b><small>${a[2]}</small></div></div>`}).join("")}
 function medal(id){const c=id[0]=="s"?"#e0293f":id[0]=="w"||id=="all"||id=="d1"?"#f2c14e":id[0]=="m"||id=="goal"?"#5fd08a":"#4a90d9";
@@ -454,14 +506,14 @@ function tStep(){const n=Date.now(),dt=(n-tLast)/60000;tLast=n;tSess+=dt;const k
 function tStart(){tOn=true;tLast=Date.now();tb.textContent="Pausar";tIv=setInterval(tStep,1000)}
 function tStop(){tOn=false;clearInterval(tIv);tb.textContent="Empezar";save()}
 tb.onclick=()=>{ctx();tOn?tStop():(tGoal=0,tSess=0,tStart())};
-document.getElementById("t5").onclick=()=>{ctx();if(tOn)tStop();tGoal=5;tSess=0;unlock("five");tStart()};
+document.getElementById("t5").onclick=()=>{ctx();if(tOn)tStop();tGoal=5;tSess=0;tStart()};
 
 /* ---------- metrónomo ---------- */
 let mOn=false,mBeat=0,mT=null,mNext=0,mMeter=4;
 const mDots=document.getElementById("mDots"),mR=document.getElementById("mRange");
 function click(t,acc){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.frequency.value=acc?1600:1000;g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.06)}
 function sched(){const c=ctx();while(mNext<c.currentTime+.1){const b=mBeat;click(mNext,b===0);const d=(mNext-c.currentTime)*1000;setTimeout(()=>[...mDots.children].forEach((x,i)=>x.classList.toggle("on",i===b)),Math.max(0,d));mBeat=(mBeat+1)%mMeter;mNext+=60/+mR.value}}
-document.getElementById("mGo").onclick=e=>{if(mOn){mOn=false;clearInterval(mT);e.target.textContent="Iniciar";[...mDots.children].forEach(x=>x.classList.remove("on"))}else{mOn=true;mBeat=0;mNext=ctx().currentTime+.05;mT=setInterval(sched,25);e.target.textContent="Parar";unlock("metro");mark();save()}};
+document.getElementById("mGo").onclick=e=>{if(mOn){mOn=false;clearInterval(mT);e.target.textContent="Iniciar";[...mDots.children].forEach(x=>x.classList.remove("on"))}else{mOn=true;mBeat=0;mNext=ctx().currentTime+.05;mT=setInterval(sched,25);e.target.textContent="Parar";mark();save()}};
 mR.oninput=()=>document.getElementById("mBpm").textContent=mR.value;
 document.getElementById("m34").onclick=e=>{mMeter=mMeter==4?3:4;e.target.textContent="Compás "+mMeter+"/4";mDots.innerHTML="<i class=dot></i>".repeat(mMeter);mBeat=0};
 
@@ -476,8 +528,8 @@ document.getElementById("reset").onclick=()=>{modal(`<h2>¿Reiniciar todo?</h2><
 
 /* ---------- arranque ---------- */
 function renderAll(){if(sel>curDay())sel=curDay();useFreezes();renderTop();renderLesson();setChal();renderPath();renderAch()}
-renderAll();
-if(!doneCount()&&!S.xp)setTimeout(()=>modal(`<h2>Bienvenido</h2><p>Cada día se abre una clase nueva de unos 20 minutos. Marca los ejercicios, supera el reto en el teclado y gana XP, rachas y logros.</p><p class="mute small">Necesitas un piano o teclado real para practicar. Esta app es gratis, sin planes de pago.</p><button class="pri" data-close>Empezar el día 1</button>`),300);
+renderAll();if(S.src=="midi")midiOn();
+if(!doneCount()&&!S.xp)setTimeout(()=>modal(`<h2>Bienvenido</h2><p>Cada día se abre una clase nueva de unos 30 minutos. Haz los ejercicios y supera el reto: la app escucha tu piano y, si fallas una nota, toca repetirlo desde el principio.</p><p class="mute small">Elige «Micrófono» o «Piano USB» en el reto para que la app te oiga. Esta app es gratis, sin planes de pago.</p><button class="pri" data-close>Empezar el día 1</button>`),300);
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
