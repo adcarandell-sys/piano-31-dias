@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0c0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Piano 31">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<title>Piano en 31 días</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0c0c;--lac:#171515;--lac2:#211e1e;--line:#322d2d;--ink:#f4efe6;--mute:#b5ada2;--ivory:#f6f1e7;--felt:#e0293f;--gold:#f2c14e;--ok:#5fd08a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:700}
+h3{font-size:20px;font-weight:700}
+button{font:600 15px/1 Inter,sans-serif;color:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;background:var(--lac2)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:var(--felt);color:#fff}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:rgba(13,12,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{padding-top:max(10px,env(safe-area-inset-top))!important;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{font:800 20px Outfit,sans-serif;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand svg{width:28px;height:28px}
+.stat{display:flex;align-items:center;gap:8px;font-weight:600}
+.stat svg{width:22px;height:22px}
+.lvl{display:flex;align-items:center;gap:10px;min-width:180px;flex:1 1 200px;max-width:320px}
+.lvl b{font:700 14px Outfit;white-space:nowrap}
+.bar{height:10px;border-radius:9px;background:var(--lac2);flex:1;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--felt),#ff6b5b);border-radius:9px;transition:width .5s}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--lac);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.4vw,28px)}
+.daytag{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--gold);font-size:15px;margin-bottom:10px}
+.focus{margin:12px 0 18px;color:var(--mute)}
+.ex{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.ex label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--lac2);cursor:pointer;border:1px solid transparent}
+.ex label:hover{border-color:var(--line)}
+.ex input{appearance:none;flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--mute);margin:0;display:grid;place-content:center;cursor:pointer}
+.ex input:checked{background:var(--ok);border-color:var(--ok)}
+.ex input:checked::after{content:"";width:6px;height:11px;border:solid #0d0c0c;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ex .min{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
+.ex input:checked~span{color:var(--mute);text-decoration:line-through}
+.tip{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:0 0 18px;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lockmsg{background:var(--lac2);border-radius:14px;padding:16px;margin-top:4px}
+.count{font:800 34px Outfit;color:var(--gold)}
+/* piano */
+.stage{background:radial-gradient(120% 80% at 50% 0%,#2b2626 0%,#141212 70%);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2.4vw,28px)}
+.chal h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.chal h3 span{font:500 15px Inter;color:var(--mute)}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.notes span{padding:6px 10px;border-radius:9px;background:var(--lac2);font-weight:600;font-size:15px;color:var(--mute)}
+.notes span.d{background:#1f3a2a;color:var(--ok)}
+.notes span.c{background:var(--felt);color:#fff;transform:scale(1.08)}
+.notes.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.kbwrap{overflow-x:auto;border-radius:12px;padding-bottom:4px}
+.felt{height:10px;background:var(--felt);border-radius:6px 6px 0 0;min-width:640px}
+.kb{position:relative;display:flex;height:clamp(170px,22vw,230px);min-width:640px;user-select:none;touch-action:manipulation}
+.w{flex:1;background:linear-gradient(180deg,#fff 0%,var(--ivory) 85%,#e4ddd0 100%);border:1px solid #9c968c;border-top:0;border-radius:0 0 8px 8px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#5a544c;font:600 12px Inter;cursor:pointer;box-shadow:inset 0 -6px 0 #d8d0c2}
+.w.on{background:linear-gradient(180deg,#e9e2d4,#ddd4c4);box-shadow:inset 0 -2px 0 #c9c0b0}
+.b{position:absolute;top:0;width:calc(100%/21*.62);height:62%;background:linear-gradient(180deg,#2a2626,#0b0a0a);border-radius:0 0 6px 6px;z-index:2;cursor:pointer;box-shadow:inset 0 -8px 0 #000,0 3px 4px rgba(0,0,0,.5);border:1px solid #000;border-top:0}
+.b.on{background:#000;box-shadow:inset 0 -3px 0 #000}
+.w.t{background:linear-gradient(180deg,#fff 0%,#ffd6db 100%);color:var(--felt)}
+.w.t::before,.b.t::before{content:"";position:absolute;left:50%;bottom:30px;width:14px;height:14px;border-radius:50%;background:var(--felt);transform:translateX(-50%);box-shadow:0 0 0 4px rgba(224,41,63,.25)}
+.b.t{background:linear-gradient(180deg,#5a1720,#2a0b10)}
+.b.t::before{bottom:10px;width:10px;height:10px}
+.kbhint{margin-top:10px}
+/* path */
+.path{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.wk{grid-column:1/-1;font:700 16px Outfit;margin-top:10px;color:var(--mute)}
+.wk:first-child{margin-top:0}
+.d{background:var(--lac);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:92px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;font:500 14px/1.25 Inter}
+.d b{font:800 22px Outfit}
+.d.done{background:#15251b;border-color:#2b5a3c}
+.d.done b{color:var(--ok)}
+.d.cur{border:2px solid var(--felt);background:#2a1417}
+.d.lock{opacity:.5}
+.d.sel{outline:3px solid var(--gold);outline-offset:2px}
+/* stats */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.big{font:800 clamp(40px,6vw,60px)/1 Outfit}
+.heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:14px}
+.heat i{aspect-ratio:1;border-radius:5px;background:var(--lac2)}
+.heat i.a{background:var(--felt)}.heat i.f{background:#4a90d9}.heat i.n{outline:2px solid var(--gold)}
+.timer{font:800 clamp(44px,7vw,64px)/1 Outfit;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--felt);height:44px}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--lac2);transition:background .05s}
+.dot.on{background:var(--gold)}
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.a{display:flex;gap:12px;align-items:center;background:var(--lac);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.a svg{flex:none;width:44px;height:44px}
+.a.no{opacity:.42}.a.no svg{filter:grayscale(1)}
+.a b{display:block;font:700 16px Outfit}
+.a small{color:var(--mute);font-size:13px;line-height:1.3;display:block}
+/* toast */
+#toasts{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;gap:8px;max-width:min(360px,calc(100vw - 32px))}
+.toast{background:var(--ivory);color:#141212;border-radius:14px;padding:12px 16px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center;animation:in .3s}
+.toast svg{width:30px;height:30px;flex:none}
+@keyframes in{from{transform:translateY(20px);opacity:0}}
+#modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:none;place-items:center;padding:16px}
+#modal.show{display:grid}
+#modal .card{max-width:460px;text-align:center}
+#modal .big{color:var(--gold);margin:10px 0}
+footer{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><svg viewBox="0 0 28 28"><rect x="1" y="4" width="26" height="20" rx="4" fill="#f6f1e7"/><rect x="7" y="4" width="4" height="11" fill="#171515"/><rect x="17" y="4" width="4" height="11" fill="#171515"/><rect x="1" y="4" width="26" height="3" fill="#e0293f"/></svg>Piano en 31 días</div>
+  <div class="stat" title="Racha de días"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#e0293f"/><path d="M12 12c.5 2 2.5 2.5 2.5 4.5a2.5 2.5 0 0 1-5 0c0-1.5 1.5-2.5 2.5-4.5z" fill="#f2c14e"/></svg><span id="sStreak">0</span></div>
+  <div class="stat" title="Comodines de racha"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6H21l-5.3 4 2 6.9L12 15.4 6.3 19.5l2-6.9L3 8.6h6.6z" fill="#4a90d9"/></svg><span id="sFreeze">0</span></div>
+  <div class="lvl"><b id="sLvl">Nv 1</b><div class="bar"><i id="sBar" style="width:0"></i></div><span class="small mute" id="sXp">0 XP</span></div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap hero">
+  <div class="card" id="lesson"></div>
+  <div class="stage">
+    <div class="chal" id="chal"></div>
+    <div class="kbwrap" id="kbwrap"><div class="felt"></div><div class="kb" id="kb"></div></div>
+    <p class="kbhint small mute">Toca las teclas con el dedo; desliza el teclado a los lados para ver más notas. Si no oyes nada, quita el modo silencio del móvil y sube el volumen. Las melodías son de dominio público.</p>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--lac)"><div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:18px"><h2>Tu camino de 31 días</h2><span class="mute" id="pathSum"></span></div>
+  <div class="path" id="path"></div>
+</div></section>
+
+<section class="band"><div class="wrap grid3">
+  <div class="card">
+    <h3>Racha</h3>
+    <div class="row" style="margin-top:12px;gap:14px"><span class="big" id="bStreak" style="color:var(--felt)">0</span><span class="mute">días seguidos<br>récord: <b id="bBest">0</b></span></div>
+    <div class="heat" id="heat"></div>
+    <p class="small mute" style="margin:10px 0 0">Rojo: practicaste. Azul: un comodín salvó tu racha. Ganas un comodín cada 7 días seguidos (máx. 2).</p>
+  </div>
+  <div class="card">
+    <h3>Práctica de hoy</h3>
+    <div class="timer" id="tClock" style="margin:12px 0 6px">00:00</div>
+    <div class="bar" style="margin-bottom:8px"><i id="tBar" style="width:0;background:var(--ok)"></i></div>
+    <p class="small mute" style="margin:0 0 14px"><span id="tToday">0</span> de 20 min objetivo · <span id="tTotal">0</span> min en total</p>
+    <div class="row"><button class="pri" id="tStart">Empezar</button><button id="t5">Solo 5 minutos</button></div>
+  </div>
+  <div class="card">
+    <h3>Metrónomo</h3>
+    <div class="row" style="margin:12px 0 4px;gap:14px"><span class="big" id="mBpm">80</span><span class="mute">pulsos por minuto</span></div>
+    <input type="range" id="mRange" min="40" max="180" value="80" aria-label="Tempo">
+    <div class="row" style="margin:6px 0 14px;gap:8px" id="mDots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+    <div class="row"><button class="pri" id="mGo">Iniciar</button><button id="m34">Compás 4/4</button></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--lac)"><div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:18px"><h2>Logros</h2><span class="mute" id="achSum"></span></div>
+  <div class="ach" id="ach"></div>
+</div></section>
+
+<footer class="band"><div class="wrap small mute">
+  <p style="margin:0 0 8px">Todo es gratis y lo seguirá siendo. Tu progreso se guarda en este móvil. Sin cuentas, sin anuncios, sin internet una vez abierta.</p>
+  <p style="margin:0">31 días dan una base sólida: leer partituras sencillas, tocar con las dos manos, acompañar con acordes y un pequeño repertorio. Ser profesional lleva años; esto es el primer mes de ese camino. Practica en un piano o teclado real: la app te guía, pero no te escucha.</p>
+  <div class="row" style="margin-top:14px"><button id="reset">Reiniciar progreso</button></div>
+</div></footer>
+</main>
+
+<div id="toasts"></div>
+<div id="modal"><div class="card" id="mcard"></div></div>
+
+<script>
+{
+/* ---------- datos del curso ---------- */
+const L=[
+{t:"Conoce el teclado",f:"Postura, grupos de teclas negras y encontrar todos los Do.",ex:[["Siéntate a la altura justa: antebrazos paralelos al suelo, muñecas sueltas",3],["Localiza los grupos de 2 y 3 teclas negras por todo el teclado",4],["Toca cada Do (a la izquierda del grupo de 2 negras) de grave a agudo",5],["Toca Do-Re-Mi con los dedos 1-2-3 de la mano derecha, despacio",5]],tip:"Dedos curvados, como si sujetaras una pelota de tenis.",s:["Do del medio y su octava","C4 C5 C3 C4"]},
+{t:"Los cinco dedos",f:"Numeración de dedos (1 pulgar → 5 meñique) y la posición de Do.",ex:[["Apoya los 5 dedos de la mano derecha sobre Do-Re-Mi-Fa-Sol",3],["Sube y baja Do→Sol→Do diciendo en voz alta el número del dedo",6],["Lo mismo con cada dedo levantándose solo, sin mover los demás",6],["Repite con metrónomo a 60",5]],tip:"Un dedo por tecla. La mano no se mueve en toda la posición de Do.",s:["Posición de Do","C4 D4 E4 F4 G4 F4 E4 D4 C4"]},
+{t:"El pulso",f:"Negras (1 tiempo) y blancas (2 tiempos). Contar en voz alta.",ex:[["Palmea negras con el metrónomo a 70 durante un minuto",3],["Palmea blancas: una palmada cada dos clics",3],["Toca Mi-Re-Do-Re-Mi-Mi-Mi contando 1-2-3-4",6],["Toca la melodía completa sin parar aunque falles",6]],tip:"No pares para corregir: el pulso manda más que las notas.",s:["María tenía un corderito","E4 D4 C4 D4 E4 E4 E4 D4 D4 D4 E4 G4 G4"]},
+{t:"Despierta la mano izquierda",f:"Posición de Do una octava más grave. En la izquierda el meñique (5) va en Do.",ex:[["Coloca la mano izquierda: 5 en Do3, 1 en Sol3",3],["Sube y baja Do3→Sol3 diciendo los dedos (5-4-3-2-1)",6],["Toca la mano izquierda sola con metrónomo a 60",5],["Alterna: 4 notas con la derecha, 4 con la izquierda",6]],tip:"La izquierda suele ir por detrás; dale el doble de minutos que a la derecha.",s:["Mano izquierda","C3 D3 E3 F3 G3 F3 E3 D3 C3"]},
+{t:"Leer en clave de sol",f:"Pentagrama, clave de sol y las notas de la posición de Do.",ex:[["Dibuja un pentagrama y escribe Do-Re-Mi-Fa-Sol en clave de sol",5],["Lee en voz alta 10 notas escritas al azar (que alguien te las ponga o invéntalas)",5],["Toca la melodía del reto mirando solo los nombres, no las manos",6],["Repítela 3 veces sin parar",4]],tip:"Do central va en una línea adicional debajo del pentagrama.",s:["Estrellita","C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4"]},
+{t:"Silencios y canon",f:"El silencio también cuenta tiempo. Frases que se repiten.",ex:[["Palmea: negra, negra, silencio, negra (contando 1-2-3-4)",4],["Toca el reto marcando con la cabeza el pulso",6],["Cántalo mientras lo tocas",4],["Tócalo dos veces seguidas sin perder el pulso",6]],tip:"Cantar lo que tocas fija la melodía en el oído.",s:["Fray Santiago","C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4 E4 F4 G4"]},
+{t:"Tu primera pieza",f:"Repaso de la semana 1 y la primera frase de la Oda a la alegría.",ex:[["Repasa días 2 y 4 (posición de Do, ambas manos)",5],["Toca el reto despacio, a 60",6],["Súbelo a 80 si sale limpio 3 veces seguidas",5],["Grábate con el móvil y escúchalo una vez",4]],tip:"Grabarte te muestra lo que no oyes mientras tocas.",s:["Oda a la alegría · frase 1","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4"]},
+{t:"Leer en clave de fa",f:"La clave de fa es la de la mano izquierda.",ex:[["Escribe Do3-Re3-Mi3-Fa3-Sol3 en clave de fa",5],["Lee 10 notas en clave de fa y tócalas con la izquierda",6],["Toca el reto con la derecha",5],["Tócalo con la izquierda una octava más grave",4]],tip:"En clave de fa, la nota de la cuarta línea es Fa.",s:["Au clair de la lune","C4 C4 C4 D4 E4 D4 C4 E4 D4 D4 C4"]},
+{t:"Manos alternadas",f:"Pasar la melodía de una mano a otra sin cortar el pulso.",ex:[["Toca Do-Re-Mi con la derecha y Fa-Sol con la izquierda (posición cruzada lenta)",5],["Toca el reto con la derecha",5],["Ahora la primera mitad con la izquierda y la segunda con la derecha",6],["Metrónomo a 72, sin parar",4]],tip:"Mira la partitura, no las manos. Las manos aprenden a encontrar las teclas solas.",s:["Rema, rema","C4 C4 C4 D4 E4 E4 D4 E4 F4 G4"]},
+{t:"Manos juntas",f:"Primera coordinación: notas largas en la izquierda, melodía en la derecha.",ex:[["Izquierda: Do3 en blanca, repetido. Derecha: Do-Re-Mi-Fa-Sol en negras",6],["Lo mismo pero la izquierda alterna Do3 y Sol3",6],["Toca el reto (izquierda y derecha mezcladas en una sola línea)",5],["Descansa las manos 1 minuto: agita y abre",1]],tip:"Primero cada mano sola, luego juntas al 50 % de velocidad.",s:["Juntas: bajo + melodía","C3 E4 G3 F4 C3 G4 G3 E4"]},
+{t:"Corcheas",f:"Dos notas por tiempo: contar \"1 y 2 y\".",ex:[["Palmea corcheas a 60 diciendo \"1 y 2 y 3 y 4 y\"",4],["Toca Mi repetido en corcheas, luego en negras, alternando",4],["Toca el reto con ritmo",6],["Acompáñalo con Do3 en la izquierda en cada compás",6]],tip:"Cuenta en voz alta. Parece infantil y funciona.",s:["Cascabel","E4 E4 E4 E4 E4 E4 E4 G4 C4 D4 E4"]},
+{t:"Legato y staccato",f:"Ligado (una nota se suelta cuando entra la siguiente) y picado (notas cortas).",ex:[["Escala Do-Sol ligada, sin huecos",4],["La misma picada, rebotando desde la muñeca",4],["Toca la Oda completa ligada",6],["Toca la Oda completa con la última nota de cada frase picada",6]],tip:"Legato: escucha que no haya silencio entre notas.",s:["Oda a la alegría completa","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4"]},
+{t:"Puntillo y anacrusa",f:"El puntillo alarga la nota la mitad. Melodías que empiezan antes del 1.",ex:[["Palmea negra con puntillo + corchea a 60",5],["Toca el reto con swing ligero",6],["Añade Do3 en la izquierda en el primer tiempo de cada compás",6],["Grábate y compara con el día 7",3]],tip:"Comparar grabaciones es la mejor prueba de progreso.",s:["When the Saints","C4 E4 F4 G4 C4 E4 F4 G4 C4 E4 F4 G4 E4 C4 E4 D4"]},
+{t:"Repaso semana 2",f:"Consolidar lectura en dos claves y manos juntas.",ex:[["Toca de memoria la Oda completa",5],["Toca el reto con dinámica suave",5],["Lee una melodía nueva sencilla (cualquier partitura de nivel inicial)",6],["Elige tu pieza favorita hasta ahora y tócala 3 veces",4]],tip:"Repasar no es retroceder: es fijar.",s:["Nana de Brahms","E4 E4 G4 E4 E4 G4 E4 G4 C5 B4 A4 A4 G4"]},
+{t:"Tu primer acorde",f:"La tríada de Do: Do-Mi-Sol con los dedos 1-3-5.",ex:[["Derecha: Do-Mi-Sol a la vez, dedos 1-3-5, 10 veces",4],["Izquierda: Do-Mi-Sol (dedos 5-3-1), 10 veces",4],["Acorde partido: Do, Mi, Sol una tras otra, subiendo y bajando",6],["Toca el acorde en cada tiempo con metrónomo a 70",6]],tip:"Las tres notas deben sonar exactamente a la vez.",s:["Acorde de Do partido","C4 E4 G4 C5 G4 E4 C4"]},
+{t:"I – IV – V",f:"Los tres acordes que acompañan cientos de canciones: Do, Fa y Sol.",ex:[["Do-Mi-Sol → Fa-La-Do → Sol-Si-Re con la derecha",6],["Lo mismo con la izquierda una octava abajo",6],["Toca el reto (los tres acordes partidos)",4],["4 tiempos por acorde con metrónomo a 80",4]],tip:"Mueve la mano entera como un bloque, no dedo a dedo.",s:["Do · Fa · Sol","C4 E4 G4 F4 A4 C5 G4 B4 D5"]},
+{t:"Inversiones",f:"Las mismas notas en otro orden para moverse menos.",ex:[["Do-Mi-Sol, Mi-Sol-Do, Sol-Do-Mi subiendo y bajando",6],["Do (Do-Mi-Sol) → Fa (Do-Fa-La) → Sol (Si-Re-Sol): casi sin mover la mano",6],["Toca el reto",4],["Repite el enlace Do-Fa-Do-Sol-Do 5 veces",4]],tip:"Busca la nota común entre acordes y déjala quieta.",s:["Inversiones de Do","C4 E4 G4 E4 G4 C5 G4 C5 E5"]},
+{t:"Acompañar una melodía",f:"Melodía en la derecha, acordes en bloque en la izquierda.",ex:[["Estrellita con la derecha",3],["Izquierda: acorde de Do en cada compás",5],["Juntas, cambiando a Fa y Sol donde la melodía lo pide",8],["Juntas a 70 sin parar",4]],tip:"Si una nota de la melodía está en el acorde, ese acorde suele funcionar.",s:["Estrellita con bajo","C3 C4 G4 F3 A4 G4 G3 F4 E4 G3 D4 C3 C4"]},
+{t:"Bajo Alberti",f:"Acorde partido bajo-alto-medio-alto: el motor del estilo clásico.",ex:[["Izquierda: Do-Sol-Mi-Sol en corcheas, lento",6],["Lo mismo con Fa (Fa-Do-La-Do) y Sol (Sol-Re-Si-Re)",6],["Toca el reto 4 veces sin parar",4],["Añade una nota larga en la derecha encima",4]],tip:"La muñeca rota un poco; los dedos no se tensan.",s:["Alberti en Do","C3 G3 E3 G3 C3 G3 E3 G3 F3 C4 A3 C4"]},
+{t:"Acordes menores",f:"La menor, Re menor y Mi menor: el color triste.",ex:[["La-Do-Mi, Re-Fa-La, Mi-Sol-Si con la derecha",6],["Compara Do mayor y La menor: ¿qué cambia en el oído?",4],["Toca el reto",4],["Inventa una secuencia de 4 acordes mezclando mayores y menores",6]],tip:"Tu oído ya distingue mayor y menor: confía en él.",s:["Menores","A3 C4 E4 D4 F4 A4 E4 G4 B4"]},
+{t:"La progresión pop",f:"Do – Sol – La menor – Fa: la base de muchísimas canciones.",ex:[["Derecha en bloque, un acorde por compás",6],["Izquierda: solo la nota fundamental (Do, Sol, La, Fa)",5],["Juntas, 4 tiempos cada acorde",5],["Cambia el ritmo de la derecha: negras, luego corcheas",4]],tip:"Con estos cuatro acordes ya puedes acompañar canciones que conoces.",s:["Do · Sol · Lam · Fa","C4 E4 G4 B3 D4 G4 A3 C4 E4 A3 C4 F4"]},
+{t:"Escala de Do mayor",f:"Una octava entera con paso del pulgar.",ex:[["Derecha: dedos 1-2-3, pasa el pulgar a Fa, 1-2-3-4-5",6],["Izquierda: 5-4-3-2-1, cruza el 3 a La, 3-2-1",6],["Toca el reto (subida y bajada)",4],["Metrónomo a 60, una nota por clic; luego a 80",4]],tip:"El pulgar viaja por debajo de la mano, sin girar el codo.",s:["Escala de Do","C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4"]},
+{t:"Escala de Sol mayor",f:"Primera tecla negra: Fa sostenido.",ex:[["Encuentra Fa♯: la negra a la derecha de Fa",2],["Escala de Sol con la derecha (pasa el pulgar en Do)",7],["Escala de Sol con la izquierda",7],["Toca el reto",4]],tip:"El sostenido sube medio tono: la tecla inmediatamente a la derecha.",s:["Escala de Sol","G4 A4 B4 C5 D5 E5 F#5 G5 F#5 E5 D5 C5 B4 A4 G4"]},
+{t:"La menor y teclas negras",f:"Escala de La menor y una melodía con Sol♯.",ex:[["Escala de La menor natural (todas blancas)",5],["Escala de La menor armónica: Sol♯ en lugar de Sol",5],["Toca el reto lentamente",6],["Toca el reto con sentimiento: más suave al final",4]],tip:"El Sol♯ da ese aire antiguo a la melodía.",s:["Greensleeves","A4 C5 D5 E5 F5 E5 D5 B4 G4 A4 B4 C5 A4 A4 G#4 A4 B4 G#4 E4"]},
+{t:"Dinámica",f:"Piano (suave) y forte (fuerte): la expresión empieza aquí.",ex:[["Escala de Do: sube en crescendo, baja en diminuendo",5],["Toca el reto muy suave (p)",5],["Tócalo fuerte (f) sin golpear: el peso viene del brazo",5],["Tócalo empezando p y terminando f",5]],tip:"Suave no es débil: el sonido tiene que llegar al final de la sala.",s:["Amazing Grace","G4 C5 E5 C5 E5 D5 C5 A4 G4"]},
+{t:"El pedal",f:"El pedal derecho mantiene las notas. Se cambia en cada acorde.",ex:[["Pie apoyado con el talón en el suelo; pisa y suelta sin ruido",3],["Acorde de Do, pisa; cambia a Fa: suelta y vuelve a pisar justo después",7],["Toca el reto con pedal en cada nota grave",6],["Progresión pop con pedal",4]],tip:"Pedal tarde: suelta al tocar el acorde nuevo y vuelve a pisar justo después.",s:["Bajo del Canon","C3 G3 A3 E3 F3 C3 F3 G3"]},
+{t:"Minueto en Sol",f:"Pieza clásica atribuida a Petzold, del cuaderno de Anna Magdalena Bach.",ex:[["Lee los primeros 8 compases y marca las digitaciones",5],["Derecha sola, lenta",6],["Toca el reto",4],["Añade la izquierda en notas largas (Sol3, Re3)",5]],tip:"En 3/4 el primer tiempo pesa más: UN-dos-tres.",s:["Minueto en Sol · inicio","D5 G4 A4 B4 C5 D5 G4 G4 E5 C5 D5 E5 F#5 G5 G4 G4"]},
+{t:"Para Elisa",f:"El inicio más famoso del repertorio, con Re♯ y Sol♯.",ex:[["Mi-Re♯ alternado con dedos 5-4, hasta que salga regular",5],["Toca el reto lentamente",7],["Añade la izquierda: La2-Mi3-La3 tras el La4",5],["Repaso de escalas: Do, Sol, La menor",3]],tip:"Relaja la mano: la alternancia Mi-Re♯ necesita ligereza, no fuerza.",s:["Para Elisa · inicio","E5 D#5 E5 D#5 E5 B4 D5 C5 A4 C4 E4 A4 B4 E4 G#4 B4 C5"]},
+{t:"Elige tu repertorio",f:"Tres piezas para tu recital del día 31.",ex:[["Elige 3 piezas del curso que te gusten",3],["Toca cada una de principio a fin sin parar",9],["Marca en cada una el pasaje más difícil",3],["Practica solo esos pasajes 5 veces",5]],tip:"Practica los pasajes difíciles aislados; no empieces siempre desde el principio.",s:["Calentamiento: escala de Do","C4 D4 E4 F4 G4 A4 B4 C5"]},
+{t:"Ensayo general",f:"Tocar como si hubiera público.",ex:[["Calienta 3 minutos con escalas",3],["Toca las 3 piezas seguidas, grabándote",9],["Escucha la grabación y anota una mejora por pieza",4],["Vuelve a tocar solo esas mejoras",4]],tip:"Si fallas, sigue: en un concierto nadie para.",s:["Oda a la alegría","E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4"]},
+{t:"Recital",f:"Toca tu programa completo para alguien (o para la cámara).",ex:[["Calienta 3 minutos",3],["Presenta cada pieza en voz alta antes de tocarla",2],["Toca el recital completo, grabado",10],["Guarda la grabación del día 7 y la de hoy: compáralas",5]],tip:"Has empezado. Lo siguiente: un método completo o un profesor para el mes 2.",s:["Para Elisa · final del reto","E5 D#5 E5 D#5 E5 B4 D5 C5 A4"]}
+];
+const LV=[[0,"Curioso"],[150,"Principiante"],[400,"Aprendiz"],[800,"Lector"],[1300,"Acompañante"],[2000,"Intérprete"],[2800,"Solista"],[3800,"Virtuoso en ciernes"],[5000,"Concertista"],[6500,"Maestro del mes"]];
+const SOL={C:"Do",D:"Re",E:"Mi",F:"Fa",G:"Sol",A:"La",B:"Si"};
+const nm=n=>SOL[n[0]]+(n[1]=="#"?"♯":"")+n.slice(-1);
+const MIDI=n=>{const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]]+(n[1]=="#"?1:0);return 12*(+n.slice(-1)+1)+b};
+
+/* ---------- estado ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const addDays=(k,n)=>{const[y,m,d]=k.split("-").map(Number);const x=new Date(y,m-1,d+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+const fresh=()=>({v:1,xp:0,done:{},ex:{},chal:{},act:{},frz:[],freezes:0,best:0,min:{},ach:{},plays:0,perfect:0,updated:0});
+let S=fresh();
+try{const j=JSON.parse(localStorage.getItem("piano31")||"null");if(j&&j.v)S=Object.assign(fresh(),j)}catch(e){}
+
+const save=()=>{S.updated=Date.now();try{localStorage.setItem("piano31",JSON.stringify(S))}catch(e){}
+};
+
+const doneCount=()=>{let n=0;while(S.done[n+1])n++;return n};
+const lastDone=()=>{const n=doneCount();return n?S.done[n]:null};
+const curDay=()=>Math.min(doneCount()+1,31);
+const lockedToday=()=>doneCount()<31&&lastDone()===today();
+let sel=curDay();
+
+/* racha */
+function useFreezes(){const t=today();let y=addDays(t,-1);
+  if(!S.act[y]&&!S.frz.includes(y)&&S.freezes>0&&(S.act[addDays(t,-2)]||S.frz.includes(addDays(t,-2)))){S.frz.push(y);S.freezes--;toast("Un comodín salvó tu racha de ayer","frz");save()}}
+function streak(){const t=today();let k=S.act[t]?t:addDays(t,-1),n=0;
+  while(S.act[k]||S.frz.includes(k)){if(S.act[k])n++;k=addDays(k,-1)}return n}
+function mark(){const t=today();if(!S.act[t]){S.act[t]=1;const s=streak();if(s>S.best)S.best=s;
+  if(s>0&&s%7===0&&S.freezes<2){S.freezes++;toast("¡Comodín ganado por 7 días seguidos!","frz")}
+  const h=new Date().getHours();if(h<9)unlock("early");if(h>=22)unlock("night")}}
+
+/* XP y niveles */
+function lvl(){let i=0;while(i+1<LV.length&&S.xp>=LV[i+1][0])i++;return i}
+function addXp(n,why){const a=lvl();S.xp+=n;toast("+"+n+" XP · "+why,"xp");if(lvl()>a)levelUp();mark();checkAch();save();renderTop()}
+function levelUp(){const i=lvl();modal(`<h2>¡Subes de nivel!</h2><div class="big">Nivel ${i+1}</div><p>Ahora eres <b>${LV[i][1]}</b>.</p><button class="pri" data-close>Seguir tocando</button>`);ding([60,64,67,72])}
+
+/* logros */
+const A=[
+["first","Primera nota","Toca cualquier tecla",()=>S.plays>0],
+["d1","Día uno","Completa tu primera clase",()=>doneCount()>=1],
+["s3","En marcha","Racha de 3 días",()=>S.best>=3],
+["s7","Una semana","Racha de 7 días",()=>S.best>=7],
+["s14","Imparable","Racha de 14 días",()=>S.best>=14],
+["s31","Mes perfecto","Racha de 31 días",()=>S.best>=31],
+["w1","Fundamentos","Completa la semana 1",()=>doneCount()>=7],
+["w2","Lector","Completa la semana 2",()=>doneCount()>=14],
+["w3","Acompañante","Completa la semana 3",()=>doneCount()>=21],
+["w4","Técnica","Completa la semana 4",()=>doneCount()>=28],
+["all","Recital","Completa los 31 días",()=>doneCount()>=31],
+["m60","Una hora","60 minutos de práctica",()=>totMin()>=60],
+["m300","Cinco horas","300 minutos de práctica",()=>totMin()>=300],
+["goal","Objetivo diario","20 minutos en un día",()=>Object.values(S.min).some(m=>m>=20)],
+["perf","Impecable","Un reto sin ningún error",()=>S.perfect>0],
+["perf10","Manos de oro","10 retos sin errores",()=>S.perfect>=10],
+["five","Solo 5 minutos","Usa el arranque de 5 minutos",()=>!!S.ach.five],
+["metro","A tempo","Usa el metrónomo",()=>!!S.ach.metro],
+["early","Madrugador","Practica antes de las 9",()=>!!S.ach.early],
+["night","Nocturno","Practica después de las 22",()=>!!S.ach.night],
+["frz","Red de seguridad","Gana un comodín",()=>S.freezes>0||S.frz.length>0]
+];
+const totMin=()=>Math.round(Object.values(S.min).reduce((a,b)=>a+b,0));
+function unlock(id){if(!S.ach[id]){S.ach[id]=today();const a=A.find(x=>x[0]==id);if(a){toast("Logro: "+a[1],"ach");ding([72,76,79])}renderAch();save()}}
+function checkAch(){A.forEach(a=>{if(!S.ach[a[0]]&&a[3]())unlock(a[0])})}
+
+/* ---------- audio ---------- */
+let ac=null;const ctx=()=>{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state=="suspended")ac.resume();return ac};
+function tone(m,dur=1.6,vol=.32,t0=0){try{const c=ctx(),t=c.currentTime+t0,f=440*2**((m-69)/12),g=c.createGain(),lp=c.createBiquadFilter();
+  lp.type="lowpass";lp.frequency.value=Math.min(9000,f*6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(vol*.35,t+.25);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  [[1,"triangle",1],[2,"sine",.35],[3,"sine",.12]].forEach(([h,ty,a])=>{const o=c.createOscillator(),og=c.createGain();o.type=ty;o.frequency.value=f*h;og.gain.value=a;o.connect(og).connect(lp);o.start(t);o.stop(t+dur+.05)});
+  lp.connect(g).connect(c.destination)}catch(e){}}
+const ding=ms=>ms.forEach((m,i)=>tone(m,.9,.18,i*.09));
+
+/* ---------- teclado ---------- */
+const kb=document.getElementById("kb");
+const WH=[];for(let o=3;o<=5;o++)"CDEFGAB".split("").forEach(n=>WH.push(n+o));
+const BL=[];WH.forEach((w,i)=>{if("CDFGA".includes(w[0]))BL.push([w[0]+"#"+w.slice(-1),i])});
+kb.innerHTML=WH.map(w=>`<div class="w" data-n="${w}">${w[0]=="C"?nm(w):""}</div>`).join("")+BL.map(([n,i])=>`<div class="b" data-n="${n}" style="left:calc(100%/21*${i+1} - 100%/21*.31)"></div>`).join("");
+const keyEl=n=>kb.querySelector(`[data-n="${n}"]`);
+function press(n){const el=keyEl(n);tone(MIDI(n));if(el){el.classList.add("on");setTimeout(()=>el.classList.remove("on"),160)}
+  if(!S.plays){S.plays=1;checkAch();save()}else S.plays++;onNote(n)}
+kb.addEventListener("pointerdown",e=>{const k=e.target.closest("[data-n]");if(k){e.preventDefault();press(k.dataset.n)}});
+const KM={a:"C4",w:"C#4",s:"D4",e:"D#4",d:"E4",f:"F4",t:"F#4",g:"G4",y:"G#4",h:"A4",u:"A#4",j:"B4",k:"C5",o:"C#5",l:"D5",p:"D#5","ñ":"E5",";":"E5"};
+addEventListener("keydown",e=>{if(e.repeat||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const n=KM[e.key.toLowerCase()];if(n){press(n)}});
+
+/* ---------- reto ---------- */
+let seq=[],pos=0,errs=0;
+function setChal(){const l=L[sel-1];seq=l.s[1].split(" ");pos=0;errs=0;renderChal()}
+function renderChal(){const l=L[sel-1],done=S.chal[sel];
+  document.getElementById("chal").innerHTML=`<h3>Reto del día ${sel} <span>${l.s[0]}</span></h3>
+  <div class="notes" id="notes">${seq.map((n,i)=>`<span class="${i<pos?"d":i==pos?"c":""}">${nm(n)}</span>`).join("")}</div>
+  <div class="row" style="margin-bottom:14px"><button id="listen">Escuchar</button><button id="restart">Reiniciar</button><span class="small mute">${done?"Reto superado ✓":"Toca las notas en orden. Errores: "+errs}</span></div>`;
+  kb.querySelectorAll(".t").forEach(k=>k.classList.remove("t"));
+  if(pos<seq.length){const el=keyEl(seq[pos]);if(el){el.classList.add("t");const w=document.getElementById("kbwrap");if(w.scrollWidth>w.clientWidth){const r=el.offsetLeft-w.clientWidth/2;w.scrollTo({left:r,behavior:"smooth"})}}}
+  document.getElementById("listen").onclick=()=>seq.forEach((n,i)=>tone(MIDI(n),.7,.28,i*.38));
+  document.getElementById("restart").onclick=()=>{pos=0;errs=0;renderChal()}}
+function onNote(n){if(pos>=seq.length)return;
+  if(MIDI(n)===MIDI(seq[pos])){pos++;if(pos===seq.length){const first=!S.chal[sel];S.chal[sel]=1;if(errs===0)S.perfect++;
+      setTimeout(()=>{ding([72,76,79,84]);if(first)addXp(errs?40:60,errs?"Reto superado":"Reto perfecto");else{mark();checkAch();save()}renderLesson();renderChal()},250)}
+    renderChal()}
+  else{errs++;renderChal();const e=document.getElementById("notes");e.classList.add("shake");}}
+
+/* ---------- lección ---------- */
+function renderLesson(){const l=L[sel-1],cd=curDay(),isDone=!!S.done[sel],locked=sel===cd&&lockedToday()&&!isDone,ex=S.ex[sel]||[];
+  const week=sel<=7?1:sel<=14?2:sel<=21?3:sel<=28?4:5;const mins=l.ex.reduce((a,b)=>a+b[1],0);
+  const allEx=l.ex.every((_,i)=>ex[i]),can=allEx&&S.chal[sel]&&!isDone;
+  let h=`<div class="daytag">Día ${sel} de 31 · ${week<5?"Semana "+week:"Final"} · ${mins} min</div><h1>${l.t}</h1><p class="focus">${l.f}</p>`;
+  if(locked){h+=`<div class="lockmsg"><p style="margin:0 0 6px">Hoy ya completaste tu clase. El día ${sel} se abre a medianoche:</p><div class="count" id="cd"></div><p class="small mute" style="margin:6px 0 0">Mientras tanto: repasa un día anterior, usa el cronómetro o toca el reto de abajo para calentar.</p></div>`}
+  else{h+=`<ul class="ex">${l.ex.map((e,i)=>`<li><label><input type="checkbox" id="ex${sel}_${i}" data-i="${i}" ${ex[i]?"checked":""} ${isDone?"disabled":""}><span>${e[0]}</span><span class="min">${e[1]} min</span></label></li>`).join("")}</ul>
+  <p class="tip">${l.tip}</p>
+  <div class="row"><button class="pri" id="finish" ${can?"":"disabled"}>${isDone?"Día completado ✓":"Completar día "+sel}</button><span class="small mute">${isDone?"":(allEx?"":"Marca los ejercicios")+(allEx||S.chal[sel]?"":" y ")+(S.chal[sel]?"":"supera el reto")}</span></div>`}
+  const el=document.getElementById("lesson");el.innerHTML=h;
+  el.querySelectorAll("input[data-i]").forEach(c=>c.onchange=()=>{const a=S.ex[sel]||(S.ex[sel]=[]);a[+c.dataset.i]=c.checked;if(c.checked)addXp(15,"Ejercicio hecho");else save();renderLesson()});
+  const f=document.getElementById("finish");if(f&&can)f.onclick=finish;
+  tick()}
+function finish(){S.done[sel]=today();addXp(100,"Día "+sel+" completado");const nx=sel+1;
+  modal(`<h2>Día ${sel} completado</h2><div class="big">+${100} XP</div><p>Racha actual: <b>${streak()}</b> ${streak()==1?"día":"días"}.</p>${nx<=31?`<p class="mute">Mañana te espera el día ${nx}: <b>${L[nx-1].t}</b>.</p>`:"<p>Has terminado los 31 días. Repite tu recital cuando quieras.</p>"}<button class="pri" data-close>Genial</button>`);
+  ding([60,64,67,72,76]);renderAll()}
+function tick(){const e=document.getElementById("cd");if(!e)return;const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,(m-n)/1000|0);
+  if(s===0){renderAll();return}e.textContent=String(s/3600|0).padStart(2,"0")+":"+String(s%3600/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+setInterval(tick,1000);
+
+/* ---------- camino ---------- */
+function renderPath(){const cd=curDay(),lk=lockedToday(),W=["Semana 1 · Fundamentos","Semana 2 · Leer y coordinar","Semana 3 · Acordes y acompañamiento","Semana 4 · Técnica y repertorio","Días finales · Recital"];
+  let h="";L.forEach((l,i)=>{const d=i+1;if([1,8,15,22,29].includes(d))h+=`<div class="wk">${W[[1,8,15,22,29].indexOf(d)]}</div>`;
+    const st=S.done[d]?"done":d===cd?(lk?"lock cur":"cur"):"lock";
+    h+=`<button class="d ${st} ${d===sel?"sel":""}" data-d="${d}" ${d>cd?"disabled":""} aria-label="Día ${d}: ${l.t}"><b>${d}</b>${l.t}</button>`});
+  const p=document.getElementById("path");p.innerHTML=h;
+  p.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{sel=+b.dataset.d;renderLesson();setChal();renderPath();scrollTo({top:0,behavior:"smooth"})});
+  document.getElementById("pathSum").textContent=doneCount()+" de 31 días completados"}
+
+/* ---------- top / stats ---------- */
+function renderTop(){const i=lvl(),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:a+1;
+  document.getElementById("sLvl").textContent="Nv "+(i+1)+" · "+LV[i][1];
+  document.getElementById("sBar").style.width=(LV[i+1]?Math.min(100,(S.xp-a)/(b-a)*100):100)+"%";
+  document.getElementById("sXp").textContent=S.xp+" XP";
+  const s=streak();document.getElementById("sStreak").textContent=s;document.getElementById("bStreak").textContent=s;
+  document.getElementById("bBest").textContent=Math.max(S.best,s);document.getElementById("sFreeze").textContent=S.freezes;
+  const t=today();let h="";for(let k=27;k>=0;k--){const d=addDays(t,-k);h+=`<i class="${S.act[d]?"a":S.frz.includes(d)?"f":""} ${k==0?"n":""}" title="${d}"></i>`}
+  document.getElementById("heat").innerHTML=h;
+  const m=S.min[t]||0;document.getElementById("tToday").textContent=Math.floor(m);document.getElementById("tTotal").textContent=totMin();
+  document.getElementById("tBar").style.width=Math.min(100,m/20*100)+"%"}
+function renderAch(){const n=A.filter(a=>S.ach[a[0]]).length;document.getElementById("achSum").textContent=n+" de "+A.length;
+  document.getElementById("ach").innerHTML=A.map(a=>{const on=!!S.ach[a[0]];return `<div class="a ${on?"":"no"}">${medal(a[0])}<div><b>${a[1]}</b><small>${a[2]}</small></div></div>`}).join("")}
+function medal(id){const c=id[0]=="s"?"#e0293f":id[0]=="w"||id=="all"||id=="d1"?"#f2c14e":id[0]=="m"||id=="goal"?"#5fd08a":"#4a90d9";
+  return `<svg viewBox="0 0 44 44"><path d="M14 2h6l2 10-6 2zM30 2h-6l-2 10 6 2z" fill="#6b6460"/><circle cx="22" cy="27" r="14" fill="${c}"/><circle cx="22" cy="27" r="10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M19 32V22l8-2v10" stroke="#fff" stroke-width="2.4" fill="none"/><circle cx="17.5" cy="32" r="2.5" fill="#fff"/><circle cx="25.5" cy="30" r="2.5" fill="#fff"/></svg>`}
+
+/* ---------- cronómetro ---------- */
+let tOn=false,tLast=0,tGoal=0,tSess=0,tIv=null;
+const clk=document.getElementById("tClock"),tb=document.getElementById("tStart");
+function tStep(){const n=Date.now(),dt=(n-tLast)/60000;tLast=n;tSess+=dt;const k=today();S.min[k]=(S.min[k]||0)+dt;
+  const prev=Math.floor((S.min[k]-dt)),now=Math.floor(S.min[k]);if(now>prev){if(now>=5)mark();if(now%5===0){S.xp+=10;toast("+10 XP · 5 minutos de práctica","xp")}checkAch();save()}
+  const show=tGoal?Math.max(0,tGoal-tSess):tSess,s=Math.round(show*60);clk.textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  if(tGoal&&tSess>=tGoal){tStop();ding([72,79,84]);modal(`<h2>5 minutos hechos</h2><p>Lo más difícil era empezar. ¿Seguimos un poco más?</p><div class="row" style="justify-content:center"><button class="pri" id="more">10 minutos más</button><button data-close>Por hoy basta</button></div>`);
+    document.getElementById("more").onclick=()=>{closeModal();tGoal=0;tStart()}}
+  renderTop()}
+function tStart(){tOn=true;tLast=Date.now();tb.textContent="Pausar";tIv=setInterval(tStep,1000)}
+function tStop(){tOn=false;clearInterval(tIv);tb.textContent="Empezar";save()}
+tb.onclick=()=>{ctx();tOn?tStop():(tGoal=0,tSess=0,tStart())};
+document.getElementById("t5").onclick=()=>{ctx();if(tOn)tStop();tGoal=5;tSess=0;unlock("five");tStart()};
+
+/* ---------- metrónomo ---------- */
+let mOn=false,mBeat=0,mT=null,mNext=0,mMeter=4;
+const mDots=document.getElementById("mDots"),mR=document.getElementById("mRange");
+function click(t,acc){const c=ctx(),o=c.createOscillator(),g=c.createGain();o.frequency.value=acc?1600:1000;g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.06)}
+function sched(){const c=ctx();while(mNext<c.currentTime+.1){const b=mBeat;click(mNext,b===0);const d=(mNext-c.currentTime)*1000;setTimeout(()=>[...mDots.children].forEach((x,i)=>x.classList.toggle("on",i===b)),Math.max(0,d));mBeat=(mBeat+1)%mMeter;mNext+=60/+mR.value}}
+document.getElementById("mGo").onclick=e=>{if(mOn){mOn=false;clearInterval(mT);e.target.textContent="Iniciar";[...mDots.children].forEach(x=>x.classList.remove("on"))}else{mOn=true;mBeat=0;mNext=ctx().currentTime+.05;mT=setInterval(sched,25);e.target.textContent="Parar";unlock("metro");mark();save()}};
+mR.oninput=()=>document.getElementById("mBpm").textContent=mR.value;
+document.getElementById("m34").onclick=e=>{mMeter=mMeter==4?3:4;e.target.textContent="Compás "+mMeter+"/4";mDots.innerHTML="<i class=dot></i>".repeat(mMeter);mBeat=0};
+
+/* ---------- toasts y modal ---------- */
+function toast(t,k){const d=document.createElement("div");d.className="toast";d.innerHTML=(k=="ach"?medal("w"):k=="frz"?'<svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6H21l-5.3 4 2 6.9L12 15.4 6.3 19.5l2-6.9L3 8.6h6.6z" fill="#4a90d9"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e0293f"/><path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="2.4"/></svg>');
+  const s=document.createElement("span");s.textContent=t;d.appendChild(s);const box=document.getElementById("toasts");box.appendChild(d);while(box.children.length>4)box.firstChild.remove();setTimeout(()=>d.remove(),3200)}
+const M=document.getElementById("modal");
+function modal(h){document.getElementById("mcard").innerHTML=h;M.classList.add("show");M.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);M.querySelector("button")?.focus()}
+function closeModal(){M.classList.remove("show")}
+M.onclick=e=>{if(e.target===M)closeModal()};addEventListener("keydown",e=>{if(e.key=="Escape")closeModal()});
+document.getElementById("reset").onclick=()=>{modal(`<h2>¿Reiniciar todo?</h2><p class="mute">Se borran días, XP, racha y logros.</p><div class="row" style="justify-content:center"><button class="pri" id="yes">Sí, empezar de cero</button><button data-close>Cancelar</button></div>`);document.getElementById("yes").onclick=()=>{S=fresh();sel=1;save();closeModal();renderAll()}};
+
+/* ---------- arranque ---------- */
+function renderAll(){if(sel>curDay())sel=curDay();useFreezes();renderTop();renderLesson();setChal();renderPath();renderAch()}
+renderAll();
+if(!doneCount()&&!S.xp)setTimeout(()=>modal(`<h2>Bienvenido</h2><p>Cada día se abre una clase nueva de unos 20 minutos. Marca los ejercicios, supera el reto en el teclado y gana XP, rachas y logros.</p><p class="mute small">Necesitas un piano o teclado real para practicar. Esta app es gratis, sin planes de pago.</p><button class="pri" data-close>Empezar el día 1</button>`),300);
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
