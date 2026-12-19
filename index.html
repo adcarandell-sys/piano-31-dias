@@ -74,9 +74,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,12,12,.92);backdrop-f
 .kbwrap{overflow-x:auto;border-radius:12px;padding-bottom:4px}
 .felt{height:10px;background:var(--felt);border-radius:6px 6px 0 0;min-width:640px}
 .kb{position:relative;display:flex;height:clamp(170px,22vw,230px);min-width:640px;user-select:none;touch-action:manipulation}
-.w{flex:1;background:linear-gradient(180deg,#fff 0%,var(--ivory) 85%,#e4ddd0 100%);border:1px solid #9c968c;border-top:0;border-radius:0 0 8px 8px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#5a544c;font:600 12px Inter;cursor:pointer;box-shadow:inset 0 -6px 0 #d8d0c2}
+.w{flex:1;cursor:default;background:linear-gradient(180deg,#fff 0%,var(--ivory) 85%,#e4ddd0 100%);border:1px solid #9c968c;border-top:0;border-radius:0 0 8px 8px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#5a544c;font:600 12px Inter;cursor:pointer;box-shadow:inset 0 -6px 0 #d8d0c2}
+.w.ok,.b.ok{background:var(--ok)!important}.w.bad,.b.bad{background:var(--felt)!important}
 .w.on{background:linear-gradient(180deg,#e9e2d4,#ddd4c4);box-shadow:inset 0 -2px 0 #c9c0b0}
-.b{position:absolute;top:0;width:calc(100%/21*.62);height:62%;background:linear-gradient(180deg,#2a2626,#0b0a0a);border-radius:0 0 6px 6px;z-index:2;cursor:pointer;box-shadow:inset 0 -8px 0 #000,0 3px 4px rgba(0,0,0,.5);border:1px solid #000;border-top:0}
+.b{position:absolute;top:0;width:calc(100%/21*.62);height:62%;background:linear-gradient(180deg,#2a2626,#0b0a0a);border-radius:0 0 6px 6px;z-index:2;cursor:default;box-shadow:inset 0 -8px 0 #000,0 3px 4px rgba(0,0,0,.5);border:1px solid #000;border-top:0}
 .b.on{background:#000;box-shadow:inset 0 -3px 0 #000}
 .w.t{background:linear-gradient(180deg,#fff 0%,#ffd6db 100%);color:var(--felt)}
 .w.t::before,.b.t::before{content:"";position:absolute;left:50%;bottom:30px;width:14px;height:14px;border-radius:50%;background:var(--felt);transform:translateX(-50%);box-shadow:0 0 0 4px rgba(224,41,63,.25)}
@@ -175,7 +176,7 @@ footer{border-top:1px solid var(--line)}
   <div class="stage">
     <div class="chal" id="chal"></div>
     <div class="kbwrap" id="kbwrap"><div class="felt"></div><div class="kb" id="kb"></div></div>
-    <p class="kbhint small mute">Toca en la pantalla o elige <b>Micrófono</b> o <b>Piano USB</b> arriba para que la app escuche tu piano de verdad. Con micrófono: una nota cada vez, con el ordenador cerca del piano. Si no oyes nada, quita el modo silencio y sube el volumen. Las melodías son de dominio público.</p>
+    <p class="kbhint small mute">Este teclado es una guía: el punto rojo marca la tecla que toca en tu piano; la que la app oye se ilumina en verde si es correcta y en rojo si no. Pon el ordenador o el móvil cerca del piano y toca una nota cada vez. «Escuchar» te enseña cómo suena el reto. Las melodías son de dominio público.</p>
   </div>
 </div></section>
 
@@ -321,8 +322,8 @@ const A=[
 ["m600","Diez horas","600 minutos de práctica",()=>totMin()>=600],
 ["goal","Sesión larga","45 minutos en un solo día",()=>Object.values(S.min).some(m=>m>=45)],
 ["perf10","A la primera","10 retos superados al primer intento",()=>S.first>=10],
-["real10","Te he oído","Retos de 10 días distintos con el piano real",()=>Object.keys(S.realDays||{}).length>=10],
-["real25","Pianista de verdad","Retos de 25 días distintos con el piano real",()=>Object.keys(S.realDays||{}).length>=25],
+["clean5","Manos seguras","5 retos seguidos superados a la primera",()=>(S.cleanBest||0)>=5],
+["perf25","Pianista fiable","25 retos superados al primer intento",()=>(S.first||0)>=25],
 ["sight","Lector rápido","10 lecturas a primera vista superadas",()=>S.sight>=10]
 ];
 const totMin=()=>Math.round(Object.values(S.min).reduce((a,b)=>a+b,0));
@@ -343,23 +344,20 @@ const WH=[];for(let o=3;o<=5;o++)"CDEFGAB".split("").forEach(n=>WH.push(n+o));
 const BL=[];WH.forEach((w,i)=>{if("CDFGA".includes(w[0]))BL.push([w[0]+"#"+w.slice(-1),i])});
 kb.innerHTML=WH.map(w=>`<div class="w" data-n="${w}">${w[0]=="C"?nm(w):""}</div>`).join("")+BL.map(([n,i])=>`<div class="b" data-n="${n}" style="left:calc(100%/21*${i+1} - 100%/21*.31)"></div>`).join("");
 const keyEl=n=>kb.querySelector(`[data-n="${n}"]`);
-function press(n){const el=keyEl(n);tone(MIDI(n));if(el){el.classList.add("on");setTimeout(()=>el.classList.remove("on"),160)}
-  S.plays=(S.plays||0)+1;onNote(n,"screen")}
-kb.addEventListener("pointerdown",e=>{const k=e.target.closest("[data-n]");if(k){e.preventDefault();press(k.dataset.n)}});
-const KM={a:"C4",w:"C#4",s:"D4",e:"D#4",d:"E4",f:"F4",t:"F#4",g:"G4",y:"G#4",h:"A4",u:"A#4",j:"B4",k:"C5",o:"C#5",l:"D5",p:"D#5","ñ":"E5",";":"E5"};
-addEventListener("keydown",e=>{if(e.repeat||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;const n=KM[e.key.toLowerCase()];if(n){press(n)}});
+/* el teclado de pantalla es solo una guía: se toca en el piano real */
+document.addEventListener("pointerdown",()=>{if(ac&&ac.state=="suspended")ac.resume()});
 
 /* ---------- reto ---------- */
-let lastH="—",seq=[],pos=0,att=1,runScreen=false,cool=0,msgS=["",""],shake=false;
+let lastH="—",seq=[],pos=0,att=1,cool=0,msgS=["",""],shake=false;
 function rnd(){const P=["C4","D4","E4","F4","G4","A4"],o=[];let i=2;for(let k=0;k<10;k++){i=Math.max(0,Math.min(5,i+[-2,-1,-1,1,1,2][Math.random()*6|0]));o.push(P[i])}return o}
-function setChal(){const l=L[sel-1];seq=l.s[1]=="RANDOM"?rnd():l.s[1].split(" ");pos=0;att=1;runScreen=false;msgS=["",""];renderChal()}
-function renderChal(){const l=L[sel-1],done=S.chal[sel],src=S.src||"screen";
+function setChal(){const l=L[sel-1];seq=l.s[1]=="RANDOM"?rnd():l.s[1].split(" ");pos=0;att=1;msgS=["",""];renderChal()}
+function renderChal(){const l=L[sel-1],done=S.chal[sel],src=S.src=="midi"?"midi":"mic";
   document.getElementById("chal").innerHTML=`<h3>Reto del día ${sel} <span>${l.s[0]}</span></h3>
-  <div class="src" role="group" aria-label="Cómo tocas">${[["screen","Pantalla"],["mic","Micrófono"],["midi","Piano USB (MIDI)"]].map(([k,t])=>`<button data-src="${k}" class="${src==k?"on":""}">${t}</button>`).join("")}</div>
-  ${src=="mic"?`<div class="hear"><button id="micBtn" class="${mic.on?"":"pri"}">${mic.on?"Escuchando":"Activar micrófono"}</button><b id="heard">${lastH}</b><div class="vu"><i id="vu"></i></div></div><label class="oct"><input type="checkbox" id="oct" ${S.oct?"checked":""}> Exigir la octava exacta</label>`:""}
+  <div class="src" role="group" aria-label="Cómo te escucha la app">${[["mic","Micrófono"],["midi","Piano digital por USB"]].map(([k,t])=>`<button data-src="${k}" class="${src==k?"on":""}">${t}</button>`).join("")}</div>
+  ${src=="mic"?`<div class="hear"><button id="micBtn" class="${mic.on?"":"pri"}">${mic.on?"Escuchando tu piano · pausar":"Empezar a escuchar mi piano"}</button><b id="heard">${lastH}</b><div class="vu"><i id="vu"></i></div></div><label class="oct"><input type="checkbox" id="oct" ${S.oct?"checked":""}> Exigir la octava exacta</label>`:""}
   ${src=="midi"?`<div class="hear"><span id="midiSt" class="small">${midiSt}</span><b id="heard">${lastH}</b></div>`:""}
   <div class="notes ${shake?"shake":""}" id="notes">${seq.map((n,i)=>`<span class="${i<pos?"d":i==pos?"c":""}">${nm(n)}</span>`).join("")}</div>
-  <p class="msg ${msgS[0]}" id="msg">${msgS[1]||(done?"Reto superado ✓ Puedes repetirlo para practicar.":"Toca las notas en orden. Si fallas una, se vuelve a empezar.")}</p>
+  <p class="msg ${msgS[0]}" id="msg">${msgS[1]||(done?"Reto superado ✓ Puedes repetirlo para practicar.":(src=="mic"&&!mic.on?"Pulsa «Empezar a escuchar mi piano» y toca las notas en tu piano, en orden.":"Toca las notas en tu piano, en orden. Si fallas una, se vuelve a empezar."))}</p>
   <div class="row" style="margin-bottom:14px"><button id="listen">Escuchar</button><button id="restart">${l.s[1]=="RANDOM"?"Nueva":"Reiniciar"}</button><span class="small mute">Intento ${att}</span></div>`;
   shake=false;
   kb.querySelectorAll(".t").forEach(k=>k.classList.remove("t"));
@@ -369,15 +367,15 @@ function renderChal(){const l=L[sel-1],done=S.chal[sel],src=S.src||"screen";
   document.querySelectorAll("[data-src]").forEach(b=>b.onclick=()=>setSrc(b.dataset.src));
   const mb=document.getElementById("micBtn");if(mb)mb.onclick=()=>mic.on?micOff():micOn();
   const oc=document.getElementById("oct");if(oc)oc.onchange=()=>{S.oct=oc.checked;save()}}
-function onNote(n,src){if(pos>=seq.length||performance.now()<cool)return;
+let okNote=false;
+function onNote(n,src){okNote=null;if(pos>=seq.length||performance.now()<cool)return;
   const want=MIDI(seq[pos]),got=MIDI(n),ok=src=="mic"&&!S.oct?(want-got)%12===0:want===got;
-  if(src=="screen")runScreen=true;
-  if(ok){pos++;msgS=["good",pos<seq.length?"Bien":"¡Perfecto!"];if(pos===seq.length)passed(src);renderChal()}
-  else{cool=performance.now()+700;msgS=["bad",`Has tocado ${nm(n)} y tocaba ${nm(seq[pos])}. Vuelve a empezar desde el principio.`];pos=0;att++;runScreen=false;shake=true;buzz();renderChal()}}
-function passed(src){const first=!S.chal[sel],firstTry=att===1,real=!runScreen&&src!="screen",rand=L[sel-1].s[1]=="RANDOM";
-  S.chal[sel]=1;if(firstTry&&first)S.first=(S.first||0)+1;if(real){S.realDays=S.realDays||{};S.realDays[sel]=1}if(rand)S.sight=(S.sight||0)+1;
+  okNote=ok;if(ok){pos++;msgS=["good",pos<seq.length?"Bien":"¡Perfecto!"];if(pos===seq.length)passed(src);renderChal()}
+  else{cool=performance.now()+700;msgS=["bad",`Has tocado ${nm(n)} y tocaba ${nm(seq[pos])}. Vuelve a empezar desde el principio.`];pos=0;att++;S.clean=0;shake=true;buzz();renderChal()}}
+function passed(src){const first=!S.chal[sel],firstTry=att===1,rand=L[sel-1].s[1]=="RANDOM";
+  S.chal[sel]=1;if(firstTry&&first)S.first=(S.first||0)+1;S.clean=firstTry?(S.clean||0)+1:0;if(S.clean>(S.cleanBest||0))S.cleanBest=S.clean;if(rand)S.sight=(S.sight||0)+1;
   setTimeout(()=>{ding([72,76,79,84]);
-    let x=0,why=[];if(first){x+=40;why.push("reto superado");if(firstTry){x+=20;why.push("a la primera")}}if(real&&first){x+=30;why.push("con piano real")}if(rand&&!first){x+=15;why.push("primera vista")}
+    let x=0,why=[];if(first){x+=40;why.push("reto superado");if(firstTry){x+=20;why.push("a la primera")}}if(rand&&!first){x+=15;why.push("primera vista")}
     if(x)addXp(x,why.join(", "));else{mark();checkAch();save()}
     renderLesson();setTimeout(()=>{if(pos>=seq.length)setChal()},1800)},300)}
 function buzz(){tone(40,.35,.25);tone(41,.35,.2)}
@@ -405,13 +403,13 @@ function pitch(x,sr){const N=x.length,maxT=Math.min(N>>1,sr/60|0),minT=sr/1500|0
   let t=minT;while(t<maxT&&n[t]>0)t++;const pk=[];let best=0;
   while(t<maxT){while(t<maxT&&n[t]<=0)t++;let p=t;while(t<maxT&&n[t]>0){if(n[t]>n[p])p=t;t++}if(p<maxT&&n[p]>0){pk.push(p);if(n[p]>best)best=n[p]}}
   if(best<.8||!pk.length)return 0;const p=pk.find(q=>n[q]>=best*.9),a=n[p-1],c=n[p+1],d=a-2*n[p]+c,s=d?(a-c)/(2*d):0;return sr/(p+s)}
-function heard(n,src){lastH=nm(n);const h=document.getElementById("heard");if(h)h.textContent=lastH;const el=keyEl(n);if(el){el.classList.add("on");setTimeout(()=>el.classList.remove("on"),220)}
-  if(!S.plays)S.plays=0;S.plays++;onNote(n,src)}
+function heard(n,src){lastH=nm(n);S.plays=(S.plays||0)+1;onNote(n,src);const h=document.getElementById("heard");if(h)h.textContent=lastH;
+  const el=keyEl(n),c=okNote===true?"ok":okNote===false?"bad":"on";if(el){el.classList.add(c);setTimeout(()=>el.classList.remove(c),450)}}
 
 /* ---------- escuchar el piano: MIDI por USB ---------- */
 let midiSt="Buscando piano…",midiA=null;
 async function midiOn(){if(!navigator.requestMIDIAccess){midiSt="Este navegador no admite MIDI. Usa Chrome.";renderChal();return}
-  try{midiA=midiA||await navigator.requestMIDIAccess();const hook=()=>{const ins=[...midiA.inputs.values()];ins.forEach(i=>i.onmidimessage=e=>{const[s,k,v]=e.data;if((s&240)==144&&v>0&&(S.src=="midi"))heard(nameOf(k),"midi")});
+  try{midiA=midiA||await navigator.requestMIDIAccess();const hook=()=>{const ins=[...midiA.inputs.values()];ins.forEach(i=>i.onmidimessage=e=>{const[s,k,v]=e.data;if((s&240)==144&&v>0&&S.src=="midi")heard(nameOf(k),"midi")});
     midiSt=ins.length?"Conectado: "+ins.map(i=>i.name).join(", "):"No veo ningún piano. Conéctalo por USB y enciéndelo.";const e=document.getElementById("midiSt");if(e)e.textContent=midiSt};
     hook();midiA.onstatechange=hook;renderChal()}catch(e){midiSt="Permiso MIDI denegado.";renderChal()}}
 function setSrc(k){S.src=k;save();if(k!="mic")micOff();if(k=="midi")midiOn();msgS=["",""];renderChal()}
@@ -528,8 +526,9 @@ document.getElementById("reset").onclick=()=>{modal(`<h2>¿Reiniciar todo?</h2><
 
 /* ---------- arranque ---------- */
 function renderAll(){if(sel>curDay())sel=curDay();useFreezes();renderTop();renderLesson();setChal();renderPath();renderAch()}
-renderAll();if(S.src=="midi")midiOn();
-if(!doneCount()&&!S.xp)setTimeout(()=>modal(`<h2>Bienvenido</h2><p>Cada día se abre una clase nueva de unos 30 minutos. Haz los ejercicios y supera el reto: la app escucha tu piano y, si fallas una nota, toca repetirlo desde el principio.</p><p class="mute small">Elige «Micrófono» o «Piano USB» en el reto para que la app te oiga. Esta app es gratis, sin planes de pago.</p><button class="pri" data-close>Empezar el día 1</button>`),300);
+if(S.src!="midi")S.src="mic";renderAll();if(S.src=="midi")midiOn();
+else{try{navigator.permissions.query({name:"microphone"}).then(r=>{if(r.state=="granted")micOn()}).catch(()=>{})}catch(e){}}
+if(!doneCount()&&!S.xp)setTimeout(()=>modal(`<h2>Bienvenido</h2><p>Cada día se abre una clase nueva de unos 30 minutos. Haz los ejercicios y supera el reto: la app escucha tu piano y, si fallas una nota, toca repetirlo desde el principio.</p><p class="mute small">Tocas en tu propio piano: cuando el navegador lo pida, permite el uso del micrófono. Si tu piano es digital, también puedes conectarlo por USB. Esta app es gratis, sin planes de pago.</p><button class="pri" data-close>Empezar el día 1</button>`),300);
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
