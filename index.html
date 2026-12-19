@@ -18,7 +18,7 @@
 :root{color-scheme:dark;--bg:#0d0c0c;--lac:#171515;--lac2:#211e1e;--line:#322d2d;--ink:#f4efe6;--mute:#b5ada2;--ivory:#f6f1e7;--felt:#e0293f;--gold:#f2c14e;--ok:#5fd08a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0}html{scroll-padding-top:150px;scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
 h1{font-size:clamp(30px,5vw,48px);font-weight:800}
@@ -105,6 +105,34 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,12,12,.92);backdrop-f
 input[type=range]{width:100%;accent-color:var(--felt);height:44px}
 .dot{width:16px;height:16px;border-radius:50%;background:var(--lac2);transition:background .05s}
 .dot.on{background:var(--gold)}
+/* calendario */
+.calhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.calnav{display:flex;align-items:center;gap:8px}
+.calnav b{font:700 20px Outfit;min-width:170px;text-align:center}
+.calnav button{width:44px;padding:0;font-size:20px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:600px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sum div{background:var(--lac);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sum b{display:block;font:800 30px/1 Outfit;margin-bottom:4px}
+.calbox{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+@media(max-width:860px){.calbox{grid-template-columns:minmax(0,1fr)}}
+.wd,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd span{text-align:center;color:var(--mute);font-size:13px;padding-bottom:4px}
+.cd{min-height:58px;padding:6px;border-radius:12px;background:var(--lac);border:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;font:600 15px/1 Inter;text-align:left}
+.cd small{font:700 12px/1.1 Outfit}
+.cd.ok{background:#1d4a2f;border-color:var(--ok);color:#fff}.cd.ok small{color:var(--ok)}
+.cd.pr{background:#4a1a21;border-color:var(--felt)}.cd.pr small{color:#ff8a96}
+.cd.fz{background:#16304d;border-color:#4a90d9}.cd.fz small{color:#8fc0f2}
+.cd.miss{background:transparent;border:1px dashed #5a524f;color:var(--mute)}.cd.miss small{color:#8a817a}
+.cd.fut,.cd.pre{opacity:.35}
+.cd.out{visibility:hidden}
+.cd.hoy{outline:3px solid var(--gold);outline-offset:1px}
+.cd.on{box-shadow:0 0 0 3px var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:14px;color:var(--mute)}
+.key span{display:flex;align-items:center;gap:6px}.key i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.det h3{margin-bottom:8px;text-transform:none}
+.det ul{margin:10px 0 0;padding-left:20px}
+.hbtn{min-height:40px;padding:0 14px;font-size:14px;background:var(--lac2);display:flex;align-items:center;gap:6px;text-decoration:none;color:inherit;border-radius:12px;font-weight:600}
 /* achievements */
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .a{display:flex;gap:12px;align-items:center;background:var(--lac);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -130,6 +158,7 @@ footer{border-top:1px solid var(--line)}
   <div class="brand"><svg viewBox="0 0 28 28"><rect x="1" y="4" width="26" height="20" rx="4" fill="#f6f1e7"/><rect x="7" y="4" width="4" height="11" fill="#171515"/><rect x="17" y="4" width="4" height="11" fill="#171515"/><rect x="1" y="4" width="26" height="3" fill="#e0293f"/></svg>Piano en 31 días</div>
   <div class="stat" title="Racha de días"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z" fill="#e0293f"/><path d="M12 12c.5 2 2.5 2.5 2.5 4.5a2.5 2.5 0 0 1-5 0c0-1.5 1.5-2.5 2.5-4.5z" fill="#f2c14e"/></svg><span id="sStreak">0</span></div>
   <div class="stat" title="Comodines de racha"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.6H21l-5.3 4 2 6.9L12 15.4 6.3 19.5l2-6.9L3 8.6h6.6z" fill="#4a90d9"/></svg><span id="sFreeze">0</span></div>
+  <a class="hbtn" href="#calendario">Calendario</a>
   <div class="lvl"><b id="sLvl">Nv 1</b><div class="bar"><i id="sBar" style="width:0"></i></div><span class="small mute" id="sXp">0 XP</span></div>
 </div></header>
 
@@ -148,7 +177,20 @@ footer{border-top:1px solid var(--line)}
   <div class="path" id="path"></div>
 </div></section>
 
-<section class="band"><div class="wrap grid3">
+<section class="band" id="calendario"><div class="wrap">
+  <div class="calhead"><h2>Calendario</h2><div class="calnav"><button id="cPrev" aria-label="Mes anterior">‹</button><b id="cMes"></b><button id="cNext" aria-label="Mes siguiente">›</button></div></div>
+  <div class="sum" id="cSum"></div>
+  <div class="calbox">
+    <div>
+      <div class="wd"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="cal" id="cal"></div>
+      <div class="key"><span><i style="background:#1d4a2f;border:1px solid #5fd08a"></i>Clase completada</span><span><i style="background:#4a1a21;border:1px solid #e0293f"></i>Practicó sin terminar clase</span><span><i style="background:#16304d;border:1px solid #4a90d9"></i>Comodín</span><span><i style="border:1px dashed #8a817a"></i>No practicó</span></div>
+    </div>
+    <div class="card det" id="cDet"></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--lac)"><div class="wrap grid3">
   <div class="card">
     <h3>Racha</h3>
     <div class="row" style="margin-top:12px;gap:14px"><span class="big" id="bStreak" style="color:var(--felt)">0</span><span class="mute">días seguidos<br>récord: <b id="bBest">0</b></span></div>
@@ -171,7 +213,7 @@ footer{border-top:1px solid var(--line)}
   </div>
 </div></section>
 
-<section class="band" style="background:var(--lac)"><div class="wrap">
+<section class="band"><div class="wrap">
   <div class="row" style="justify-content:space-between;margin-bottom:18px"><h2>Logros</h2><span class="mute" id="achSum"></span></div>
   <div class="ach" id="ach"></div>
 </div></section>
@@ -361,11 +403,44 @@ function renderTop(){const i=lvl(),a=LV[i][0],b=LV[i+1]?LV[i+1][0]:a+1;
   const t=today();let h="";for(let k=27;k>=0;k--){const d=addDays(t,-k);h+=`<i class="${S.act[d]?"a":S.frz.includes(d)?"f":""} ${k==0?"n":""}" title="${d}"></i>`}
   document.getElementById("heat").innerHTML=h;
   const m=S.min[t]||0;document.getElementById("tToday").textContent=Math.floor(m);document.getElementById("tTotal").textContent=totMin();
-  document.getElementById("tBar").style.width=Math.min(100,m/20*100)+"%"}
+  document.getElementById("tBar").style.width=Math.min(100,m/20*100)+"%";renderCal()}
 function renderAch(){const n=A.filter(a=>S.ach[a[0]]).length;document.getElementById("achSum").textContent=n+" de "+A.length;
   document.getElementById("ach").innerHTML=A.map(a=>{const on=!!S.ach[a[0]];return `<div class="a ${on?"":"no"}">${medal(a[0])}<div><b>${a[1]}</b><small>${a[2]}</small></div></div>`}).join("")}
 function medal(id){const c=id[0]=="s"?"#e0293f":id[0]=="w"||id=="all"||id=="d1"?"#f2c14e":id[0]=="m"||id=="goal"?"#5fd08a":"#4a90d9";
   return `<svg viewBox="0 0 44 44"><path d="M14 2h6l2 10-6 2zM30 2h-6l-2 10 6 2z" fill="#6b6460"/><circle cx="22" cy="27" r="14" fill="${c}"/><circle cx="22" cy="27" r="10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M19 32V22l8-2v10" stroke="#fff" stroke-width="2.4" fill="none"/><circle cx="17.5" cy="32" r="2.5" fill="#fff"/><circle cx="25.5" cy="30" r="2.5" fill="#fff"/></svg>`}
+
+/* ---------- calendario ---------- */
+const pk=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const fmtK=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+let calM=null,calSel=today();
+function startDay(){const ks=[...Object.keys(S.act),...Object.values(S.done),...Object.keys(S.min).filter(k=>S.min[k]>=1)].filter(Boolean).sort();return ks[0]||today()}
+function dayInfo(k){const les=Object.keys(S.done).filter(d=>S.done[d]===k).map(Number).sort((a,b)=>a-b),t=today(),st=startDay(),m=Math.floor(S.min[k]||0);
+  const c=les.length?"ok":S.act[k]?"pr":S.frz.includes(k)?"fz":k>t?"fut":k<st?"pre":k<t?"miss":"";return{les,m,c}}
+function renderCal(){if(!calM){const t=pk(today());calM=new Date(t.getFullYear(),t.getMonth(),1)}
+  const y=calM.getFullYear(),mo=calM.getMonth(),first=new Date(y,mo,1),off=(first.getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),t=today();
+  {const mn=calM.toLocaleDateString("es-ES",{month:"long"});document.getElementById("cMes").textContent=mn[0].toUpperCase()+mn.slice(1)+" "+y}
+  let h="";for(let i=0;i<off;i++)h+='<span class="cd out"></span>';
+  for(let d=1;d<=n;d++){const k=fmtK(new Date(y,mo,d)),f=dayInfo(k);
+    const lab=f.les.length?"Día "+f.les.join(", "):f.c=="pr"?(f.m?f.m+" min":"Práctica"):f.c=="fz"?"Comodín":f.c=="miss"?"—":"";
+    h+=`<button class="cd ${f.c} ${k===t?"hoy":""} ${k===calSel?"on":""}" data-k="${k}" aria-label="${k}">${d}<small>${lab}</small></button>`}
+  const cal=document.getElementById("cal");cal.innerHTML=h;cal.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{calSel=b.dataset.k;renderCal()});
+  /* resumen desde el inicio */
+  let pr=0,miss=0;for(let k=startDay();k<=t;k=addDays(k,1)){const f=dayInfo(k);if(f.c=="ok"||f.c=="pr")pr++;else if(f.c=="miss")miss++}
+  document.getElementById("cSum").innerHTML=[[doneCount()+"/31","clases completadas","var(--ok)"],[pr,"días con práctica","var(--felt)"],[miss,"días sin practicar","var(--mute)"],[totMin(),"minutos en total","var(--gold)"]].map(([a,b,c])=>`<div><b style="color:${c}">${a}</b><span class="small mute">${b}</span></div>`).join("");
+  /* detalle */
+  const f=dayInfo(calSel),dt=pk(calSel).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+  let d=`<h3>${dt[0].toUpperCase()+dt.slice(1)}</h3>`;
+  if(f.c=="ok")d+=`<p style="margin:0">Clase${f.les.length>1?"s":""} completada${f.les.length>1?"s":""}:</p><ul>${f.les.map(x=>`<li>Día ${x} · ${L[x-1].t}</li>`).join("")}</ul>`;
+  else if(f.c=="pr")d+=`<p style="margin:0">Practicó, pero no terminó ninguna clase este día.</p>`;
+  else if(f.c=="fz")d+=`<p style="margin:0">No practicó, pero un comodín salvó la racha.</p>`;
+  else if(f.c=="miss")d+=`<p style="margin:0">No practicó este día.</p>`;
+  else if(f.c=="fut")d+=`<p style="margin:0" class="mute">Día futuro.</p>`;
+  else if(f.c=="pre")d+=`<p style="margin:0" class="mute">Antes de empezar el curso.</p>`;
+  else d+=`<p style="margin:0">Todavía no has practicado hoy. ${lockedToday()?"":"Te espera el día "+curDay()+": <b>"+L[curDay()-1].t+"</b>."}</p>`;
+  if(f.m)d+=`<p class="mute" style="margin:12px 0 0">${f.m} min con el cronómetro.</p>`;
+  document.getElementById("cDet").innerHTML=d}
+document.getElementById("cPrev").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()-1,1);renderCal()};
+document.getElementById("cNext").onclick=()=>{calM=new Date(calM.getFullYear(),calM.getMonth()+1,1);renderCal()};
 
 /* ---------- cronómetro ---------- */
 let tOn=false,tLast=0,tGoal=0,tSess=0,tIv=null;
